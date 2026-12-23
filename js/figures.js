@@ -1,4 +1,4 @@
-// Les quinze figures, une par chapitre. Chacune place les blocs au repos, puis les fait vivre (vie : tampon, temps en secondes, u = -0,5 à 0,5 dans le chapitre).
+// Les seize figures, une par chapitre. Chacune place les blocs au repos, puis les fait vivre (vie : tampon, temps en secondes, u = -0,5 à 0,5 dans le chapitre).
 import { PAS } from './blocs.js';
 
 const TOUR = Math.PI * 2, { sin, cos, sqrt, abs, max, min, floor, hypot, atan2, PI } = Math;
@@ -98,7 +98,25 @@ function boucle(n) {
   });
 }
 const vers2 = (e, d) => { const x = e[1] * d * 1.4, y = e[2] * d * 1.4, z = e[3] * d * 1.4, l = 1 / hypot(x, y, z, 1); return [x * l, y * l, z * l, l]; };
-/* 6. Cloud : un nuage posé sur ses couches de serveurs. */
+/* 6. IA : un processeur. La surface ondule quand il réfléchit, les signaux filent le long des pistes. */
+function puce(n) {
+  const A = atelier(n), m = n > 3000 ? 27 : 19, s = 31 / m, die = [], pistes = [], k0 = (m - 1) / 2;
+  for (let i = 0; i < 15; i++) for (let j = 0; j < 15; j++) { const bord = i === 0 || j === 0 || i === 14 || j === 14; if (bord || (i + j) % 2 === 0 && n > 3000) A.b((i - 7) * 2.5, -2.6, (j - 7) * 2.5, 1.17, bord ? 1.9 : 1, 1.17, .3, bord ? C.blanc : C.clair); }
+  for (let i = 0; i < m; i++) for (let j = 0; j < m; j++) { const x = (i - k0) * s, z = (j - k0) * s; if (max(abs(x), abs(z)) < 5.2) continue; die.push([A.b(x, .6, z, s * .46, 1.5, s * .46, .2, C.nuit), x, z]); }
+  A.b(0, 2.2, 0, 4.7, 3.4, 4.7, 1.2, C.vif);
+  // neuf pistes par côté : droites, puis en biais, puis droites jusqu'à leur pastille
+  const pas = n > 3000 ? 1.05 : 1.5, L = 27;
+  for (let c = 0; c < 4; c++) for (let p = -4; p <= 4; p++) {
+    const y0 = p * 3.5, y1 = p * 6.3, d0 = 3 + (4 - abs(p)) * 1.5, l = L - (abs(p) % 2) * 5 - abs(p) * .8, dev = abs(y1 - y0), co = [1, 0, -1, 0][c], si = [0, 1, 0, -1][c], pts = [];
+    for (let d = 0; d < l; d += pas) { const f = clamp((d - d0) / max(dev, .01)), x = 19.6 + d, z = mel(y0, y1, f), biais = d > d0 && d < d0 + dev ? -.785 * Math.sign(p) : 0; pts.push(A.b(x * co - z * si, -3.6, x * si + z * co, pas * (biais ? .68 : .47), .55, .5, .2, C.gris, qy(biais - atan2(si, co))), d / l); }
+    const x = 19.6 + l + .9, z = mel(y0, y1, clamp((l - d0) / max(dev, .01))); pts.push(A.b(x * co - z * si, -3.2, x * si + z * co, 1.35, 1, 1.35, .35, (p + c) % 3 ? C.nuit : C.blanc), 1); pistes.push(pts);
+  }
+  return A.fin((t, T) => {
+    for (const [j, x, z] of die) { const o = j * PAS, r = hypot(x, z), v = max(0, bruit(x * .13 + T * .22, z * .13 - T * .17, T * .16 + 2)) * 1.5, w = max(0, sin(r * .34 - T * 1.9)) ** 8 * Math.exp(-r / 15), e = min(1, v * v * 1.5 + w); t[o + 1] += e * 3.4 + .35 * sin(x * .5 + T) * sin(z * .5 - T * .8); teindre(t, o, C.nuit, C.vif, min(1, e * 1.25)); }
+    pistes.forEach((pts, i) => { const sens = i % 3 ? 1 : -1, tete = frac(T * (.2 + i % 5 * .025) + i * .381) * 1.7 - .2; for (let k = 0; k < pts.length; k += 2) { const o = pts[k] * PAS, q = tete - (sens > 0 ? pts[k + 1] : 1 - pts[k + 1]), e = q < 0 ? Math.exp(-q * q * 900) : Math.exp(-q * 7) * (q < .7 ? 1 : 0); if (e < .01) continue; t[o + 1] += e * .7; teindre(t, o, [t[o + 11], t[o + 12], t[o + 13]], C.vif, e); } });
+  });
+}
+/* 7. Cloud : un nuage posé sur ses couches de serveurs. */
 function nuage(n, gros) {
   const A = atelier(n), lobes = [[-24, 1, 0, 11.5], [-11, 8, 2, 15.5], [7, 12, -2, 18], [22, 4, 1, 13.5], [33, -1, 0, 8.5], [2, 1, 9, 12.5], [-6, 2, -10, 11.5], [15, 1, -10, 10.5]], B = [], m = min(gros - 40, floor(n * .2));
   let i = 0, k = 0; while (B.length < m && k++ < 60000) { const l = lobes[floor(al() * 8)], y = ar(1), a = al() * TOUR, r = sqrt(1 - y * y), R = l[3] * (.9 + al() * .12), p = [l[0] + cos(a) * r * R, l[1] + y * R * .9 + 8, l[2] + sin(a) * r * R]; if (p[1] < 3 || lobes.some(q => q !== l && hypot(p[0] - q[0], (p[1] - 8 - q[1]) / .9, p[2] - q[2]) < q[3] * .82)) continue; const s = 1.7 + al() * al() * 3.4; if (B.some(b => hypot(b[0] - p[0], b[1] - p[1], b[2] - p[2]) < (b[3] + s) * .52)) continue; B.push([...p, s]); A.b(...p, s, s, s, s, C.blanc); }
@@ -107,7 +125,7 @@ function nuage(n, gros) {
   const p = A.n, q = min(A.reste(), 80), mont = Array.from({ length: q }, () => [(floor(al() * 24) - 11.5) * 2.5, (floor(al() * 11) - 5) * 2.5, al(), .1 + al() * .12]); for (let j = 0; j < q; j++) A.b(0, 0, 0, .7, .7, .7, .3, C.vif, undefined, .1);
   return A.fin((t, T) => { for (let j = 0; j < nb; j++) { const o = j * PAS; t[o + 1] += sin(T * .6 + t[o] * .09) * .9; } mont.forEach((e, j) => { const k = frac(T * e[3] + e[2]), o = (p + j) * PAS, s = .75 * lisse(0, .1, k) * lisse(1, .85, k) + .021; t[o] = e[0]; t[o + 1] = mel(-29, 6, k); t[o + 2] = e[1]; t[o + 3] = t[o + 4] = t[o + 5] = s; }); });
 }
-/* 7. Lutessa : trois anneaux pris l'un dans l'autre. */
+/* 8. Lutessa : trois anneaux pris l'un dans l'autre. */
 function anneaux(n) {
   const A = atelier(n), S = 9, N = floor(n / 3 / S), R = 19, r = 5.2, d = []; const an = [[[-22, 0, 0], qx(1.1)], [[0, 1, 0], qx(-.55)], [[22, 0, 0], qx(1.1)]];
   an.forEach(([c, q], k) => { for (let i = 0; i < N; i++) for (let j = 0; j < S; j++) d.push([A.b(0, 0, 0, 1, 1, 1, .3, k === 1 ? C.vif : k ? C.blanc : C.nuit), i / N * TOUR, (j + (i % 2) * .5) / S * TOUR, c, q]); });
@@ -115,13 +133,13 @@ function anneaux(n) {
   return A.fin((t, T, u) => { d.forEach(([j, a, b, c, q], e) => { const w = a + (e < N * S || e >= 2 * N * S ? 1 : -1) * (T * .09 + u * .9), g = b + w, h = r + .5 * sin(w * 6 + T), x = (R + cos(g) * h) * cos(w), y = (R + cos(g) * h) * sin(w), z = sin(g) * h, p = rot(q, x, y, z), o = j * PAS, k = mul(q, mul(qz(w), qy(-g))); t[o] = p[0] + c[0]; t[o + 1] = p[1] + c[1]; t[o + 2] = p[2] + c[2]; t[o + 3] = .75; t[o + 4] = lo * (1 + r / R * cos(g)); t[o + 5] = la; t[o + 6] = .24; t[o + 7] = k[0]; t[o + 8] = k[1]; t[o + 9] = k[2]; t[o + 10] = k[3]; }); });
 }
 const rot = (q, x, y, z) => { const [a, b, c, w] = q, u = b * z - c * y + w * x, v = c * x - a * z + w * y, s = a * y - b * x + w * z; return [x + 2 * (b * s - c * v), y + 2 * (c * u - a * s), z + 2 * (a * v - b * u)]; };
-/* 8. Saycurit : sept produits, sept tours. */
+/* 9. Saycurit : sept produits, sept tours. */
 function tours(n) {
   const A = atelier(n), H = floor(n / 7 / 12), d = []; const s = 60 / H;
   for (let k = 0; k < 7; k++) { const a = (k - 3) * .40, x = sin(a) * 44, z = cos(a) * 44 - 42; for (let j = 0; j < H; j++) for (let i = 0; i < 12; i++) { const [u, v] = [[-1.5, -1.5], [-.5, -1.5], [.5, -1.5], [1.5, -1.5], [1.5, -.5], [1.5, .5], [1.5, 1.5], [.5, 1.5], [-.5, 1.5], [-1.5, 1.5], [-1.5, .5], [-1.5, -.5]][i]; d.push([A.b(x, -30 + (j + .5) * s, z, 1.12, s * .45, 1.12, .24, C.nuit), k, j / H, u * 2.4, v * 2.4, x, z, a]); } }
   return A.fin((t, T, u) => { const v = frac(T * .07) * 7; for (const [j, k, h, x, z, cx, cz, a] of d) { let e = abs(v - k - .5); e = min(e, 7 - e); const on = lisse(1.1, .35, e), w = a + h * (.5 + u * 2.4) + sin(T * .3 + k) * .12, c = cos(w), s = sin(w), o = j * PAS, g = 1 + .10 * sin(h * 9 - T * 1.1 + k); t[o] = cx + (x * c + z * s) * g; t[o + 2] = cz + (z * c - x * s) * g; const q = qy(w); t[o + 8] = q[1]; t[o + 10] = q[3]; teindre(t, o, k % 2 ? C.blanc : C.nuit, C.vif, on * lisse(0, .12, on * 1.15 - h)); } });
 }
-/* 9. Formateur : l'amphithéâtre. */
+/* 10. Formateur : l'amphithéâtre. */
 function amphi(n) {
   const A = atelier(n), d = [], arc = 3.7; const T0 = 10, tot = Array.from({ length: T0 }, (_, i) => 15 + i * 3.7).reduce((a, b) => a + b, 0), dens = min(2.6, (n - 260) / tot / 2);
   for (let k = 0; k < T0; k++) { const R = 15 + k * 3.7, m = floor(R * dens), y = -20 + k * 2.7; for (let i = 0; i < m; i++) { const a = PI * 1.5 + ((i + .5) / m - .5) * arc, w = R * arc / m * .46, h = 1.35 + k * 1.35; A.b(cos(a) * R, y - h, sin(a) * R, 1.75, h, w, .3, C.clair, qy(-a)); d.push([A.b(cos(a) * (R + .5), y + 1.1, sin(a) * (R + .5), .9, 1.0, w * .82, .35, k % 3 === 1 ? C.nuit : C.blanc, qy(-a)), R, a]); } }
@@ -129,7 +147,7 @@ function amphi(n) {
   const p = A.n; A.b(0, -16.6, 1, 2.7, 4.6, 2.7, 1.3, C.vif); A.b(0, -8.6, 1, 2.6, 2.6, 2.6, 2.6, C.vif);
   return A.fin((t, T) => { for (const [j, R, a] of d) { const o = j * PAS, v = max(0, sin(R * .24 - T * 1.7 + sin(a * 2) * .4)) ** 6; t[o + 1] += v * 2.2; teindre(t, o, [t[o + 11], t[o + 12], t[o + 13]], C.vif, v * .85); } t[(p + 1) * PAS + 1] += abs(sin(T * 1.7)) * .6; });
 }
-/* 10. Certifications : dix marches. */
+/* 11. Certifications : dix marches. */
 function marches(n) {
   const A = atelier(n), d = [], P = max(4, floor(sqrt(n * .9 / 10 / 2 / 2.4))), Q = floor(P * 2.4);
   for (let k = 0; k < 10; k++) { const a = -k * .62 + .6, y = -27 + k * 5.9; for (let c = 0; c < 2; c++) for (let i = 0; i < Q; i++) for (let j = 0; j < P; j++) { const R = 6.5 + (i + .5) / Q * 25, l = R * .60 / P, b = a + ((j + .5) / P - .5) * .60; d.push([A.b(cos(b) * R, y + c * 1.7, sin(b) * R, 25 / Q * .47, .8, l * .47, .2, c ? C.nuit : C.gris, qy(-b)), k, b, i / Q]); } }
@@ -138,14 +156,14 @@ function marches(n) {
   return A.fin((t, T, u) => { for (let k = 0; k < 10; k++) lum[k] = max(clamp(1 - abs(frac(T * .09) * 13 - 1 - k) * .8), survol[k]); for (const [j, k, b, r] of d) { const o = j * PAS, e = lum[k]; if (e > .001) { t[o + 1] += e * 1.5; teindre(t, o, [t[o + 11], t[o + 12], t[o + 13]], C.vif, e); } } });
 }
 export const survol = new Float32Array(10);
-/* 11. Panther : le radar du SOC. */
+/* 12. Panther : le radar du SOC. */
 function radar(n) {
   const A = atelier(n), d = [], c = 24; let tot = 0; for (let k = 1; k <= c; k++) tot += k; const dens = (n - 60) / tot;
   for (let k = 1; k <= c; k++) { if (k % 6 === 0) { const m = floor(k * dens * .5); for (let i = 0; i < m; i++) { const a = i / m * TOUR; A.b(cos(a) * k * 1.72, -2.2, sin(a) * k * 1.72, .5, .5, k * 1.72 * TOUR / m * .47, .2, C.clair, qy(-a)); } continue; } const m = max(5, floor(k * dens)), R = k * 1.72; for (let i = 0; i < m; i++) { const a = (i + k * .37) / m * TOUR; d.push([A.b(cos(a) * R, 0, sin(a) * R, .78, 1.7, R * TOUR / m * .46, .22, C.nuit, qy(-a)), a, R]); } }
   A.b(0, 1.5, 0, 1.9, 4, 1.9, 1.9, C.vif, undefined, .1); const al5 = [[.8, 15, 13], [2.6, 27, 17], [3.9, 20, 10], [5.3, 34, 15], [1.7, 36, 9], [4.7, 9, 8]];
   return A.fin((t, T) => { const w = T * .62; for (const [j, a, R] of d) { const o = j * PAS, q = frac((w - a) / TOUR), b = Math.exp(-q * 7), h = b * 2.6 + .7 * sin(R * .32 - T * .9); let p = 0; for (const e of al5) { const da = a - e[0], dx = R * R + e[1] * e[1] - 2 * R * e[1] * cos(da); if (dx < 30) p += Math.exp(-dx / 3.2) * e[2] * Math.exp(-frac((w - e[0]) / TOUR) * 2.6); } t[o + 1] += h + p; t[o + 4] += p * .5; t[o + 1] -= p * .5; teindre(t, o, C.nuit, C.vif, clamp(b * 1.1 + p * .22)); } });
 }
-/* 12. Harmony : une file, quatre serveurs, la charge partagée. */
+/* 13. Harmony : une file, quatre serveurs, la charge partagée. */
 function harmonie(n) {
   const A = atelier(n), q = min(420, floor(n * .12)), sv = [-30, -10, 10, 30], par = floor((n - q - 170) / 4), H = max(6, floor(par / 25)), s = 26 / H;
   for (const [k, x] of sv.entries()) for (let j = 0; j < H; j++) for (let i = 0; i < 25; i++) { const u = i % 5 - 2, v = floor(i / 5) - 2; A.b(x + u * 2.6, -33 + (j + .5) * s, v * 2.6, 1.2, s * .45, 1.2, .25, j % 4 === 3 && v === 2 ? C.clair : k % 2 ? C.gris : C.nuit); }
@@ -153,7 +171,7 @@ function harmonie(n) {
   A.b(0, 14, 0, 5.4, 5.4, 5.4, 5.4, C.vif, undefined, .1); const p = A.n, m = min(q, A.reste()); for (let i = 0; i < m; i++) A.b(0, 0, 0, .8, .8, .8, .8, i % 6 ? C.nuit : C.vif);
   return A.fin((t, T) => { for (let i = 0; i < m; i++) { const k = frac(i / m * 1 + T * .085), c = floor(i / m + T * .085), x = sv[(i * 1 + c) % 4], z = ((i * 7) % 5 - 2) * 1.9, o = (p + i) * PAS; let X, Y, Z, e = lisse(0, .03, k) * lisse(1, .97, k); if (k < .3) { const f = k / .3; X = sin(f * 14 + i) * 1.6 * (1 - f) + ((i * 13) % 7 - 3) * .5; Y = mel(46, 19, f); Z = cos(f * 14 + i) * 1.6 * (1 - f) + ((i * 5) % 7 - 3) * .5; } else { const f = (k - .3) / .7, g = f * f * (3 - 2 * f); X = mel(0, x + ((i * 3) % 5 - 2) * 1.8, min(1, g * 1.15)); Y = mel(10, -5.4, f * f) + sin(f * PI) * 7; Z = mel(0, z * 1.6, g); } t[o] = X; t[o + 1] = Y; t[o + 2] = Z; t[o + 3] = t[o + 4] = t[o + 5] = t[o + 6] = .8 * e + .021; } });
 }
-/* 13. Proxmox : trois nœuds. L'un tombe, les autres reprennent ses machines. */
+/* 14. Proxmox : trois nœuds. L'un tombe, les autres reprennent ses machines. */
 function grappe(n) {
   const A = atelier(n), X = [-28, 0, 28], nv = 9, d = [[], [], []], vm = []; const ng = max(5, floor(sqrt((n - 40) / 3 / 7 / 1.4)));
   const nx = floor(ng * 1.4), s = 19 / nx;
@@ -167,7 +185,7 @@ function grappe(n) {
     for (const [j, n0, i] of vm) { const o = j * PAS, a = lieu(n0, i); let p = a; if (n0 === chute) { const b = relais(n0, i, chute), r = clamp(va * 1.5 - i * .055), g = r * r * (3 - 2 * r); p = [mel(a[0], b[0], g), mel(a[1], b[1], g) + sin(g * PI) * 9, mel(a[2], b[2], g) + sin(g * PI) * 17]; } t[o] = p[0]; t[o + 1] = p[1] + .0; t[o + 2] = p[2]; }
   });
 }
-/* 14. Contact : une arobase. */
+/* 15. Contact : une arobase. */
 function arobase(n, trame) {
   const A = atelier(n), { c, px } = trame, plein = []; for (let j = 0; j < c; j++) for (let i = 0; i < c; i++) { const v = px[(j * c + i) * 4 + 3]; if (v > 110) plein.push([i, j]); }
   const s = 66 / c, couches = max(1, min(4, floor(n / plein.length))), d = []; for (let k = 0; k < couches; k++) for (const [i, j] of plein) d.push([A.b((i - (c - 1) / 2) * s, ((c - 1) / 2 - j) * s, (k - (couches - 1) / 2) * s * 1.25, s * .46, s * .46, s * .6, .24, C.blanc), i, j]);
@@ -182,5 +200,5 @@ function lettre(txt, c) { const e = document.createElement('canvas'); e.width = 
 
 export async function figures(n, gros) {
   const h = floor(sqrt(n / .769)), l = floor(h * .769), [photo] = await Promise.all([points('images/portrait.webp', l, h), document.fonts?.load('600 40px "Host Grotesk"', '@')]);
-  return { depart: epars(n), liste: [noyau(n), portrait(n, photo), reseau(n), mur(n), empreinte(n), boucle(n), nuage(n, gros), anneaux(n), tours(n), amphi(n), marches(n), radar(n), harmonie(n), grappe(n), arobase(n, lettre('@', n > 3000 ? 58 : 44))] };
+  return { depart: epars(n), liste: [noyau(n), portrait(n, photo), reseau(n), mur(n), empreinte(n), boucle(n), puce(n), nuage(n, gros), anneaux(n), tours(n), amphi(n), marches(n), radar(n), harmonie(n), grappe(n), arobase(n, lettre('@', n > 3000 ? 58 : 44))] };
 }

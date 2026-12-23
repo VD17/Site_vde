@@ -29,7 +29,8 @@
 
 <header>
   <a class="nom" href="#home">Vishal Desai</a>
-  <nav aria-label="Quick links"><a class="langue" data-court="FR" href="./" lang="fr" hreflang="fr">Français</a><a href="#contact">Contact</a></nav>
+  <nav class="reperes" aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#certifications">Certifications</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <a class="langue" data-court="FR" href="./" lang="fr" hreflang="fr">Français</a>
   <button class="theme" aria-label="Switch to dark mode" data-sombre="Switch to dark mode" data-clair="Switch to light mode"><svg class="lune" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="soleil" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button>
   <button class="ouvre" aria-label="Open menu" aria-haspopup="dialog" aria-controls="index">Menu</button>
 </header>
@@ -37,8 +38,8 @@
 <dialog id="index" aria-label="Menu">
   <div class="haut"><button class="theme" aria-label="Switch to dark mode" data-sombre="Switch to dark mode" data-clair="Switch to light mode"><svg class="lune" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="soleil" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button><button class="ferme">Close</button></div>
   <nav>
-    <ul class="grands"><li><a href="#home">Home</a></li><li><a href="#about">Profile</a></li></ul>
-    <div><h2>Skills</h2><ul><li><a href="#skills">Network</a></li><li><a href="#securite">Security</a></li><li><a href="#identites">Identity</a></li><li><a href="#automatisation">Automation</a></li><li><a href="#cloud">Cloud</a></li></ul></div>
+    <ul class="grands"><li><a href="#home">Home</a></li><li><a href="#about">About</a></li></ul>
+    <div><h2>Skills</h2><ul><li><a href="#skills">Network</a></li><li><a href="#securite">Security</a></li><li><a href="#identites">Identity</a></li><li><a href="#automatisation">Automation</a></li><li><a href="#ia">Artificial intelligence</a></li><li><a href="#cloud">Cloud</a></li></ul></div>
     <div><h2>Experience</h2><ul><li><a href="#experience">Lutessa</a></li><li><a href="#saycurit">SAYCURIT</a></li><li><a href="#formateur">Teaching</a></li></ul></div>
     <div><h2>Projects</h2><ul><li><a href="#projects">Panther ASOC</a></li><li><a href="#harmony">Harmony</a></li><li><a href="#proxmox">Proxmox</a></li></ul></div>
     <ul class="grands"><li><a href="#certifications">Certifications</a></li><li><a href="#contact">Contact</a></li></ul>
@@ -49,131 +50,153 @@
 <main>
 <section id="home" aria-labelledby="t-home"><div class="tient"><div class="texte">
   <div class="bg pile"><h1 id="t-home"><span>Vishal</span> <span>Desai</span><em>Cybersecurity and network engineer</em></h1>
-  <p class="chapo">Four years in consulting, now at Lutessa in Paris.</p></div>
-  <img class="fixe piece" src="images/noyau.webp" width="1200" height="1000" alt="Sphere of black blocks opening onto an orange core">
+  <p class="chapo">I deploy and protect corporate networks, access and workstations. Currently at Lutessa, in Paris.</p></div>
+  <img class="fixe piece" src="images/noyau.webp" width="1200" height="1000" alt="Sphere of black blocks opening onto an orange core" loading="lazy">
 </div></div></section>
 
 <section id="about" aria-labelledby="t-about"><div class="tient"><div class="texte">
-  <div class="hg pile"><h2 id="t-about"><span>Profile</span><em>from network to SOC</em></h2>
-  <p>Cybersecurity and network engineer at Lutessa since July 2026, after four years in consulting at SAYCURIT. Today I deploy Extreme Networks infrastructure, Netskope access and Evertrust PKI.</p>
-  <p>Before that: EDR and XDR, identity management, SIEM, DLP, firewalls, audits and incident response, with Zero Trust as the common thread. I have also trained technicians and students since 2021.</p>
+  <div class="hg pile"><h2 id="t-about"><span>About me</span><em>from network to SOC</em></h2>
+  <p>I have been a cybersecurity and network engineer at Lutessa since July 2026. I deploy Extreme Networks infrastructure, secure access with Netskope and certificate management with Evertrust.</p>
+  <p>Before that, I spent four years in consulting at SAYCURIT, from firewall integration to incident response, for clients in banking, healthcare, industry and insurance.</p>
+  <p>I hold a Master's in Cybersecurity from ESGI and have been teaching since 2021. I work in French and English.</p>
   <p class="liens"><a class="filet cv" href="CV_Vishal_DESAI_FR.pdf" download aria-label="CV in French" title="CV in French">CV<img src="images/drapeaux/fr.svg" width="28" height="21" alt=""></a><a class="filet cv" href="CV_Vishal_DESAI_EN.pdf" download aria-label="CV in English" title="CV in English">CV<img src="images/drapeaux/gb.svg" width="28" height="21" alt=""></a></p></div>
   <img class="portrait" src="images/portrait.webp" width="800" height="1040" alt="Portrait of Vishal Desai in a navy suit and glasses">
 </div></div></section>
 
-<section id="skills" aria-labelledby="t-skills"><div class="tient"><div class="texte">
-  <h2 id="t-skills" class="bg"><span>Network</span><em>and infrastructure</em></h2>
-  <div class="bd pile"><p>Core, distribution, access: everything in an information system goes through the network. It connects, segments and filters.</p>
-  <ul class="mots"><li>NGFW</li><li>IPsec and SSL VPN</li><li>SASE and SSE</li><li>CASB</li><li>ZTNA</li><li>SD-WAN</li><li>Switching and <nobr>Wi-Fi</nobr></li><li>Active Directory</li><li>CCNA</li></ul></div>
+<section id="skills" aria-labelledby="t-skills"><p class="partie"><strong>Skills</strong><span>The six areas I work in.</span></p><div class="tient"><div class="texte">
+  <h2 id="t-skills" class="bg"><b class="rubrique">Skills</b> <span>Network</span><em>and infrastructure</em></h2>
+  <div class="bd pile"><p>I design and deploy corporate networks, from switches to <nobr>Wi-Fi</nobr>, along with the firewalls that protect them: rules, migrations, VPN and regular audits.</p>
+  <p>To connect several sites or remote users, I set up SASE and SD-WAN solutions: people reach their own applications, and only those.</p>
+  <ul class="mots"><li>NGFW</li><li>IPsec and SSL VPN</li><li>SASE and SSE</li><li>CASB</li><li>ZTNA</li><li>SD-WAN</li><li>Switching and <nobr>Wi-Fi</nobr></li><li>Active Directory</li></ul></div>
   <img class="fixe piece" src="images/reseau.webp" width="1200" height="1000" alt="Three-tier network: one core, four distribution nodes, eight access nodes" loading="lazy">
 </div></div></section>
 
 <section id="securite" aria-labelledby="t-securite"><div class="tient"><div class="texte">
-  <div class="mg pile"><h2 id="t-securite"><span>Security</span><em>offensive and defensive</em></h2>
-  <p>A wall is not enough if it does not react. Detect, block, respond, and test yourself before someone else does.</p>
-  <ul class="mots"><li>SIEM</li><li>EDR and XDR</li><li>SOC</li><li>Incident response</li><li>Pentest</li><li>DLP</li><li>Wazuh</li><li>Suricata</li><li>TheHive</li><li>Mimecast</li></ul></div>
+  <div class="mg pile"><h2 id="t-securite"><b class="rubrique">Skills</b> <span>Security</span><em>offensive and defensive</em></h2>
+  <p>On the defensive side, I deploy detection tools, analyse alerts and step in when an incident is confirmed: understand what happened, contain it, then fix it.</p>
+  <p>On the offensive side, I look for vulnerabilities before an attacker finds them, and follow each fix through. I also work on data leaks and email security.</p>
+  <ul class="mots"><li>SIEM</li><li>EDR and XDR</li><li>SOC</li><li>Incident response</li><li>Pentest</li><li>DLP</li><li>Wazuh</li><li>Suricata</li><li>TheHive</li></ul></div>
   <img class="fixe piece" src="images/securite.webp" width="1200" height="1000" alt="Wall of blocks stopping orange projectiles" loading="lazy">
 </div></div></section>
 
 <section id="identites" aria-labelledby="t-identites"><div class="tient"><div class="texte">
-  <div class="md pile"><h2 id="t-identites"><span>Identity</span><em>and access</em></h2>
-  <p>Know who is coming in, check it, and grant only what is needed: the right person, the right proof, the right permission.</p>
+  <div class="md pile"><h2 id="t-identites"><b class="rubrique">Skills</b> <span>Identity</span><em>and access</em></h2>
+  <p>I set up single sign-on (SSO), multi-factor authentication and automatic account creation. Everyone gets the permissions they need, and nothing more.</p>
+  <p>I also handle privileged accounts, with elevated rights granted on demand, and certificates, renewed before they expire.</p>
   <ul class="mots"><li>SSO and MFA</li><li>SAML</li><li>OIDC</li><li>SCIM</li><li>Zero Trust</li><li>RBAC</li><li>PAM</li><li>PKI</li></ul></div>
   <img class="fixe piece" src="images/identites.webp" width="1200" height="1000" alt="Fingerprint made of blocks" loading="lazy">
 </div></div></section>
 
 <section id="automatisation" aria-labelledby="t-automatisation"><div class="tient"><div class="texte">
-  <h2 id="t-automatisation" class="hg long"><span>Automation</span><em>and development</em></h2>
-  <div class="bg pile"><p>The task once repeated by hand becomes a script. It runs on its own, and runs the same way every time.</p>
-  <ul class="mots"><li>Python</li><li>PowerShell</li><li>Bash</li><li>Ansible</li><li>Git</li></ul></div>
+  <h2 id="t-automatisation" class="hg long"><b class="rubrique">Skills</b> <span>Automation</span><em>and development</em></h2>
+  <div class="bg pile"><p>I automate repetitive work: creating an account, deploying a tool, renewing a certificate. It prevents mistakes and saves teams time.</p>
+  <p>I write my scripts in Python, PowerShell and Bash, and deploy with Ansible. That is how Panther, my SOC project, gets installed.</p>
+  <ul class="mots"><li>Python</li><li>PowerShell</li><li>Bash</li><li>Ansible</li><li>Rust</li><li>Git</li></ul></div>
   <img class="fixe piece" src="images/automatisation.webp" width="1200" height="1000" alt="Endless loop where scattered blocks come out aligned" loading="lazy">
 </div></div></section>
 
+<section id="ia" aria-labelledby="t-ia"><div class="tient"><div class="texte">
+  <div class="md pile large"><h2 id="t-ia"><b class="rubrique">Skills</b> <span>AI</span><em>applied to networks and security</em></h2>
+  <p class="poste">I go further than a simple chatbot: I have set up agents for my own line of work. They help me prepare a diagnosis, qualify an alert and keep track of my cases. I do the checking, and I make the decisions.</p>
+  <dl class="faits">
+    <div><dt>Specialised agents</dt><dd>A network and security agent that sets out hypotheses, suggests tests to tell them apart and cites its sources.</dd></div>
+    <div><dt>Local AI</dt><dd>An assistant that runs on my own machine and answers from my documents, without sending them anywhere.</dd></div>
+    <div><dt>Configuration analysis</dt><dd>An application I am building with AI to compare network device configurations, with passwords masked.</dd></div>
+    <div><dt>Secure use of AI</dt><dd>Netskope Prime AI certified: unapproved tools, sensitive data in prompts, control over agents.</dd></div>
+  </dl></div>
+  <img class="fixe piece" src="images/ia.webp" width="1200" height="1000" alt="Processor made of blocks, with orange signals running through it" loading="lazy">
+</div></div></section>
+
 <section id="cloud" aria-labelledby="t-cloud"><div class="tient"><div class="texte">
-  <h2 id="t-cloud" class="hg"><span>Cloud</span><em>and virtualisation</em></h2>
-  <div class="bd pile"><p>Under the cloud there are always servers. I work on both: online services and the machines that carry them.</p>
+  <h2 id="t-cloud" class="hg"><b class="rubrique">Skills</b> <span>Cloud</span><em>and virtualisation</em></h2>
+  <div class="bd pile"><p>I work on online services, such as Azure and SaaS applications, as well as on servers virtualised with Proxmox and Docker.</p>
+  <p>Either way, I ask the same questions: who can access what, where the data goes, and what happens when something fails.</p>
   <ul class="mots"><li>Azure</li><li>IaaS</li><li>SaaS</li><li>Proxmox</li><li>Docker</li></ul></div>
   <img class="fixe piece" src="images/cloud.webp" width="1200" height="1000" alt="Cloud resting on three layers of servers" loading="lazy">
 </div></div></section>
 
-<section id="experience" aria-labelledby="t-experience"><div class="tient"><div class="texte">
-  <div class="mg pile large"><h2 id="t-experience"><span>Lutessa</span><em>since July 2026</em></h2>
-  <p class="poste">Cybersecurity and network engineer, permanent, Paris, hybrid</p>
-  <dl class="faits">
-    <div><dt>Extreme Networks</dt><dd>LAN and <nobr>Wi-Fi</nobr> architecture and deployment, switching, ExtremeCloud IQ administration.</dd></div>
-    <div><dt>Netskope</dt><dd>SWG, CASB, ZTNA and cloud DLP, Zero Trust access policies.</dd></div>
-    <div><dt>Evertrust</dt><dd>Certificate lifecycle, automated renewals, expiry monitoring.</dd></div>
-    <div><dt>Client support</dt><dd>Technical pre-sales, POC, integration, documentation and knowledge transfer.</dd></div>
+<section id="experience" aria-labelledby="t-experience"><p class="partie"><strong>Experience</strong><span>Two companies and a teaching practice.</span></p><div class="tient"><div class="texte">
+  <div class="mg pile large"><h2 id="t-experience"><b class="rubrique">Work experience</b> <span>Lutessa</span><em>since July 2026</em></h2>
+  <p class="poste">Cybersecurity and network engineer, permanent position, in Paris. I support clients from pre-sales to go-live: proof of concept, integration, documentation, then knowledge transfer to their teams.</p>
+  <dl class="faits logos">
+    <div><dt><img class="logo" src="images/logos/extreme.webp" width="480" height="120" style="height:1.6em" alt="Extreme Networks" loading="lazy"></dt><dd>LAN and <nobr>Wi-Fi</nobr> architecture and deployment, switching and central management with ExtremeCloud IQ.</dd></div>
+    <div><dt><img class="logo" src="images/logos/netskope.webp" width="560" height="90" style="height:1.3em" alt="Netskope" loading="lazy"></dt><dd>Web filtering (SWG), cloud application control (CASB), remote access (ZTNA) and data protection (DLP).</dd></div>
+    <div><dt><img class="logo" src="images/logos/evertrust.webp" width="560" height="54" style="height:0.94em" alt="Evertrust" loading="lazy"></dt><dd>Certificate management across the full lifecycle, automatic renewal and expiry monitoring.</dd></div>
   </dl></div>
 </div></div></section>
 
 <section id="saycurit" aria-labelledby="t-saycurit"><div class="tient"><div class="texte">
-  <div class="md pile large"><h2 id="t-saycurit"><span>SAYCURIT</span><em>four years in consulting</em></h2>
-  <p class="poste">Cybersecurity consultant in Paris, from September 2022 to July 2026, for banking, healthcare, industry, insurance and IT services companies.</p>
-  <dl class="faits">
-    <div><dt>Palo Alto</dt><dd>NGFW firewalls, Panorama, GlobalProtect, rules and migrations.</dd></div>
-    <div><dt>CATO Networks</dt><dd>SASE and SD-WAN, socket deployment.</dd></div>
-    <div><dt>Okta</dt><dd>SSO, MFA, SCIM and Workflows, Zero Trust approach.</dd></div>
-    <div><dt>SentinelOne</dt><dd>EDR deployment, alert analysis, incident response.</dd></div>
-    <div><dt>Rapid7</dt><dd>InsightVM, AppSec, IDR: integration, vulnerabilities, client training.</dd></div>
-    <div><dt>Netwrix</dt><dd>Auditor and Privilege Secure: Active Directory audit, log analysis, post-incident anomalies.</dd></div>
-    <div><dt>Digital Guardian</dt><dd>DLP: policies and leak analysis.</dd></div>
+  <div class="md pile large"><h2 id="t-saycurit"><b class="rubrique">Work experience</b> <span>SAYCURIT</span><em>2022 to 2026</em></h2>
+  <p class="poste">Cybersecurity consultant in Paris for four years. I integrated and ran these solutions for clients in banking, healthcare, industry and insurance.</p>
+  <dl class="faits logos">
+    <div><dt><img class="logo" src="images/logos/paloalto.webp" width="560" height="103" style="height:1.4em" alt="Palo Alto Networks" loading="lazy"></dt><dd>Firewalls, Panorama and GlobalProtect: rules, migrations, monthly audits.</dd></div>
+    <div><dt><img class="logo" src="images/logos/rapid7.webp" width="560" height="94" style="height:1.12em" alt="Rapid7" loading="lazy"></dt><dd>Technical lead: vulnerabilities, remediation tracking, client training.</dd></div>
+    <div><dt><img class="logo" src="images/logos/okta.webp" width="364" height="120" style="height:1.6em" alt="Okta" loading="lazy"></dt><dd>SSO, MFA, automatic account creation and Workflows.</dd></div>
+    <div><dt><img class="logo" src="images/logos/sentinelone.webp" width="560" height="95" style="height:1.3em" alt="SentinelOne" loading="lazy"></dt><dd>EDR deployment, alert analysis, incident response.</dd></div>
+    <div><dt><img class="logo" src="images/logos/cato.webp" width="290" height="120" style="height:1.9em" alt="CATO Networks" loading="lazy"></dt><dd>Socket deployment, SASE and SD-WAN networks.</dd></div>
+    <div><dt><img class="logo" src="images/logos/netwrix.webp" width="560" height="117" style="height:1.25em" alt="Netwrix" loading="lazy"></dt><dd>Privileged accounts, Active Directory audits, post-incident analysis.</dd></div>
+    <div><dt><img class="logo" src="images/logos/digitalguardian.webp" width="304" height="93" style="height:1.75em" alt="Digital Guardian" loading="lazy"></dt><dd>DLP policies and data leak analysis.</dd></div>
+    <div><dt><img class="logo" src="images/logos/mimecast.webp" width="560" height="95" style="height:1.15em" alt="Mimecast" loading="lazy"></dt><dd>Email security, quarantines and awareness.</dd></div>
   </dl></div>
 </div></div></section>
 
 <section id="formateur" aria-labelledby="t-formateur"><div class="tient"><div class="texte">
-  <div class="mg pile large"><h2 id="t-formateur" class="long"><span>VD Formations</span><em>teaching since 2021</em></h2>
-  <p class="poste">Freelance trainer since September 2021, in Paris and the south-east of France</p>
+  <div class="mg pile large"><h2 id="t-formateur" class="long"><b class="rubrique">Work experience</b> <span>VD Formations</span><em>teaching since 2021</em></h2>
+  <p class="poste">Freelance trainer in Paris and the south-east of France. I teach what I practise every day, to first-year and vocational IT students.</p>
   <dl class="faits">
-    <div><dt>Systems</dt><dd>Linux (Bash, hardening, iptables) and Windows Server (AD, GPO), for vocational IT courses.</dd></div>
-    <div><dt>Networks</dt><dd>TCP/IP, VLAN and VPN.</dd></div>
-    <div><dt>Cybersecurity</dt><dd>Pentest, SIEM, XDR, IAM and SOC operations.</dd></div>
+    <div><dt>Systems</dt><dd>Linux (Bash, hardening, iptables) and Windows Server (Active Directory, GPO).</dd></div>
+    <div><dt>Networks</dt><dd>TCP/IP basics, then VLANs and VPNs.</dd></div>
+    <div><dt>Cybersecurity</dt><dd>Penetration testing, SIEM, XDR, identity management and SOC operations.</dd></div>
   </dl></div>
 </div></div></section>
 
 <section id="certifications" aria-labelledby="t-certifications"><div class="tient"><div class="texte">
-  <div class="mg pile large"><h2 id="t-certifications" class="long"><span class="lu">10 </span><span>Certifications</span><em>and two degrees</em></h2>
-  <ol class="certifs">
-    <li>Netskope Accredited SASE Associate <small>2026</small></li>
-    <li>Extreme Certified Professional, Solutions Selling <small>2026</small></li>
-    <li>Extreme Certified Associate, Solutions Selling <small>2026</small></li>
-    <li>Evertrust Platform Fundamentals LVL1 <small>2026</small></li>
-    <li>MOOC ANSSI</li>
-    <li>SentinelOne SIREN</li>
-    <li>Palo Alto PSE</li>
-    <li>CATO Certified Associate</li>
-    <li>Netwrix PSE</li>
-    <li>Cisco CCNA</li>
-  </ol>
-  <dl class="faits diplomes" id="formation">
-    <div><dt>Master's in Cybersecurity</dt><dd>ESGI Paris, 2023 to 2025. Information security, Zero Trust, SOC, incident response.</dd></div>
-    <div><dt>Bachelor's in Cybersecurity</dt><dd>ESGI Paris, 2022 to 2023. Security fundamentals, system administration, secure networks.</dd></div>
-  </dl></div>
+  <div class="mg pile large"><h2 id="t-certifications" class="long"><span>Certifications</span><em>and two degrees</em></h2>
+  <div class="mur"><ul class="certifs">
+    <li><img class="logo" src="images/logos/netskope.webp" width="560" height="90" style="height:1.3em" alt="Netskope" loading="lazy"><span>SASE Associate, SD-WAN Professional, Prime AI Associate</span><small>2026</small></li>
+    <li><img class="logo" src="images/logos/extreme.webp" width="480" height="120" style="height:1.6em" alt="Extreme Networks" loading="lazy"><span>Certified Professional and Associate, Solutions Selling</span><small>2026</small></li>
+    <li><img class="logo" src="images/logos/evertrust.webp" width="560" height="54" style="height:0.94em" alt="Evertrust" loading="lazy"><span>Platform Fundamentals LVL1</span><small>2026</small></li>
+    <li><img class="logo" src="images/logos/paloalto.webp" width="560" height="103" style="height:1.4em" alt="Palo Alto Networks" loading="lazy"><span>System Engineer (PSE)</span></li>
+    <li><img class="logo" src="images/logos/sentinelone.webp" width="560" height="95" style="height:1.3em" alt="SentinelOne" loading="lazy"><span>IR Engineer (SIREN)</span></li>
+    <li><img class="logo" src="images/logos/cato.webp" width="290" height="120" style="height:1.9em" alt="CATO Networks" loading="lazy"><span>Certified Associate</span></li>
+    <li><img class="logo" src="images/logos/netwrix.webp" width="560" height="117" style="height:1.25em" alt="Netwrix" loading="lazy"><span>Privilege Secure, Professional Service Engineer</span></li>
+    <li><img class="logo" src="images/logos/cisco.webp" width="228" height="120" style="height:1.9em" alt="Cisco" loading="lazy"><span>CCNA</span></li>
+    <li><img class="logo" src="images/logos/mimecast.webp" width="560" height="95" style="height:1.15em" alt="Mimecast" loading="lazy"><span>MSP Onboarding and Implementation</span><small>2026</small></li>
+    <li><strong>ANSSI, Club EBIOS</strong><span>MOOCs on cybersecurity and risk analysis</span></li>
+  </ul>
+  <ul class="diplomes" id="formation">
+    <li><strong>ESGI Paris</strong><span>Master's in Cybersecurity</span><small>2023 to 2025</small></li>
+    <li><strong>ESGI Paris</strong><span>Bachelor's in Cybersecurity</span><small>2022 to 2023</small></li>
+  </ul></div></div>
   <img class="fixe piece" src="images/certifications.webp" width="1200" height="1000" alt="Spiral staircase with ten steps" loading="lazy">
 </div></div></section>
 
-<section id="projects" aria-labelledby="t-projects"><div class="tient"><div class="texte">
-  <div class="mg pile"><h2 id="t-projects"><span>Panther</span><em>an automated SOC</em></h2>
-  <p>Four tools orchestrated with Ansible. Wazuh collects, Suricata watches the traffic, TheHive tracks incidents, pfSense blocks.</p>
+<section id="projects" aria-labelledby="t-projects"><p class="partie"><strong>Personal projects</strong><span>Three projects built outside work.</span></p><div class="tient"><div class="texte">
+  <div class="mg pile"><h2 id="t-projects"><b class="rubrique">Personal project</b> <span>Panther</span><em>an automated SOC</em></h2>
+  <p>Panther is a security operations centre (SOC) that installs itself with Ansible. It combines four tools: Wazuh collects logs, Suricata watches the traffic, TheHive tracks incidents and pfSense filters the network.</p>
+  <p>The goal: go from alert to response with as few manual steps as possible.</p>
   <p class="liens"><a class="filet" href="https://github.com/VD17/PANTHERASOC">See Panther on GitHub</a></p></div>
   <img class="fixe piece" src="images/panther.webp" width="1200" height="1000" alt="Radar made of blocks, swept by an orange beam" loading="lazy">
 </div></div></section>
 
 <section id="harmony" aria-labelledby="t-harmony"><div class="tient"><div class="texte">
-  <h2 id="t-harmony" class="hd droit"><span>Harmony</span><em>a load balancer</em></h2>
-  <div class="bd pile"><p>Written in Rust. It distributes HTTP requests, runs health checks, limits rates and keeps logs.</p>
+  <h2 id="t-harmony" class="hd droit"><b class="rubrique">Personal project</b> <span>Harmony</span><em>a load balancer</em></h2>
+  <div class="bd pile"><p>Harmony spreads HTTP requests across several servers so that none gets overloaded. I wrote it in Rust, inspired by the CS110L project at Stanford.</p>
+  <p>It checks that each server responds, limits the number of requests and keeps a log of traffic.</p>
   <p class="liens"><a class="filet" href="https://github.com/VD17/RustLoadBalancer">See Harmony on GitHub</a></p></div>
   <img class="fixe piece" src="images/harmony.webp" width="1200" height="1000" alt="Stream of balls shared between four servers" loading="lazy">
 </div></div></section>
 
 <section id="proxmox" aria-labelledby="t-proxmox"><div class="tient"><div class="texte">
-  <h2 id="t-proxmox" class="hg"><span>Proxmox</span><em>the home lab</em></h2>
-  <p class="bg">A high-availability virtualisation setup: if one node fails, the others take over its machines. It also hosts IoT services and a site-to-site VPN.</p>
+  <h2 id="t-proxmox" class="hg"><b class="rubrique">Personal project</b> <span>Proxmox</span><em>the home lab</em></h2>
+  <div class="bg pile"><p>This is the infrastructure I run at home. Virtual machines are spread across several servers: if one fails, the others take over.</p>
+  <p>It also hosts connected devices and a site-to-site VPN. It is where I try out new ideas.</p></div>
   <img class="fixe piece" src="images/proxmox.webp" width="1200" height="1000" alt="Three servers sharing virtual machines" loading="lazy">
 </div></div></section>
 
 <section id="contact" aria-labelledby="t-contact"><div class="tient"><div class="texte">
   <div class="mg pile"><h2 id="t-contact"><span>Contact</span><em>open to opportunities</em></h2>
+  <p>A network or security project, a training course, an open position? Write to me, in French or English.</p>
   <p class="adresse"><a href="mailto:desai.vishal@outlook.fr?subject=Contact%20Portfolio">desai.vishal@outlook.fr</a></p>
   <p class="liens"><a class="filet" href="https://www.linkedin.com/in/vishaldesai-cybersecurity/">LinkedIn</a><a class="filet" href="https://github.com/VD17">GitHub</a></p>
   <p class="liens"><a class="filet cv" href="CV_Vishal_DESAI_FR.pdf" download aria-label="CV in French" title="CV in French">CV<img src="images/drapeaux/fr.svg" width="28" height="21" alt=""></a><a class="filet cv" href="CV_Vishal_DESAI_EN.pdf" download aria-label="CV in English" title="CV in English">CV<img src="images/drapeaux/gb.svg" width="28" height="21" alt=""></a></p></div>

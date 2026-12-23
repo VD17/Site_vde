@@ -27,6 +27,10 @@ $('.ouvre').addEventListener('click', () => {
 $('.ferme').addEventListener('click', () => index.close());
 index.addEventListener('click', e => { if (e.target === index || e.target.tagName === 'NAV') index.close(); });
 
+// repère de section dans l'en-tête
+const reperes = $$('.reperes a'), debuts = reperes.map(a => CHAPITRES.indexOf(a.hash.slice(1)));
+etat.passage = i => { const k = debuts.findLastIndex(d => d <= i); reperes.forEach((a, j) => j === k ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); };
+
 // liens internes : dans la scène, on va au centre du chapitre
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href^="#"]'); if (!a) return; const menu = index.contains(a); if (menu) index.close();
