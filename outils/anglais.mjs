@@ -2,6 +2,7 @@
 import { readFileSync, writeFileSync } from 'fs';
 let h = readFileSync('index.html', 'utf8');
 const T = [
+  ["Migration de pare-feu&nbsp;: audit, reprise de la configuration, maquette, bascule et support après la mise en production.", "Firewall migration: audit, configuration carry-over, lab testing, cutover and support after go-live."],
   ["<span>IA</span><em>appliquée au réseau et à la sécurité", "<span>AI</span><em>applied to networks and security"],
   ["Je vais plus loin que le simple chatbot&nbsp;: j'ai configuré des agents pour mon métier. Ils m'aident à préparer un diagnostic, à qualifier une alerte et à suivre mes dossiers. C'est moi qui vérifie et qui décide.", "I go further than a simple chatbot: I have set up agents for my own line of work. They help me prepare a diagnosis, qualify an alert and keep track of my cases. I do the checking, and I make the decisions."],
   ["Agents spécialisés", "Specialised agents"],
