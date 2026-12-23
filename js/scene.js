@@ -4,7 +4,7 @@ import { studio } from './studio.js';
 import { tirage } from './rendu.js';
 import { blocs as fabrique } from './blocs.js';
 import { figures, survol } from './figures.js';
-import { CHAPITRES, N, CAMERA, FONDS } from './recit.js';
+import { CHAPITRES, N, CAMERA, FONDS, NUIT } from './recit.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
@@ -20,7 +20,7 @@ export async function demarrer(etat, repli) {
   const cam = new THREE.PerspectiveCamera(24, 1, 1, 1500), tirer = tirage(renderer, { occlusion: !etroit }), photoDom = $('#about .portrait');
   const F = await figures(nb, gros), amas = fabrique(nb, gros); const SENS = [2, 1, 0, 1, 3, 2, 0, 1, 0, 2, 0, 2, 1, 0], ACCUEIL = amas.apparier(F.depart, F.liste[0], 0), ROUTES = SENS.map((s, i) => amas.apparier(F.liste[i], F.liste[i + 1], s)); scene.add(amas.groupe);
   const sol = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShadowMaterial({ color: 0x0b1018, depthWrite: false })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; sol.renderOrder = -1; scene.add(sol);
-  const fonds = FONDS.map(f => new THREE.Color(f)), teinte = new THREE.Color();
+  const jour = FONDS.map(f => new THREE.Color(f)), noir = NUIT.map(f => new THREE.Color(f)); let sombre = racine.dataset.theme === 'sombre', fonds = jour; const teinte = new THREE.Color();
 
   /* ---------- défilement et temps du récit ---------- */
   const chap = CHAPITRES.map(id => document.getElementById(id)), textes = chap.map(s => $('.texte', s));
@@ -55,6 +55,8 @@ export async function demarrer(etat, repli) {
   etat.aller = x => { if (!calme && Math.abs(x - t) < 1.6) placer(x, 'smooth'); else { placer(x); t = lire(); } };
   const vise = new Float32Array(10); $$('.certifs li').forEach((li, i) => { li.addEventListener('pointerenter', () => { vise.fill(0); vise[i] = 1; }); li.addEventListener('pointerleave', () => vise.fill(0)); });
   const v = new THREE.Vector3(), cible = new THREE.Vector3(), souris = { x: 0, y: 0, X: 0, Y: 0 };
+  /** Lumière du plateau : de nuit, moins d'ambiance et un contre-jour plus franc. */
+  const eclairer = () => { fonds = sombre ? noir : jour; scene.environmentIntensity = sombre ? .62 : 1; key.intensity = sombre ? 2.1 : 2.5; rim.intensity = sombre ? 3.4 : 1.4; sol.material.color.set(sombre ? 0x000000 : 0x0b1018); }; eclairer();
   let eveil = 0, temps = 0, actif = -1;
 
   function poser(T) {
@@ -71,13 +73,14 @@ export async function demarrer(etat, repli) {
     v.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)); cam.position.copy(cible).addScaledVector(v, dist); cam.lookAt(cible);
     cam.near = Math.max(1, dist * .2); cam.far = dist + 700; cam.setViewOffset(W, HT, -dx * W, dy * HT, W, HT); cam.updateMatrixWorld(); suivre(cam); rig.position.copy(cible);
     const eo = 70, sc = key.shadow.camera; if (sc.right !== eo) { sc.left = sc.bottom = -eo; sc.right = sc.top = eo; sc.updateProjectionMatrix(); }
-    const oA = A.sol === undefined ? 0 : 1 - passe(f, .05, .4), oB = B.sol === undefined ? 0 : passe(f, .6, .95); sol.material.opacity = Math.max(oA, oB) * .26; sol.visible = sol.material.opacity > .002; sol.position.y = oA > 0 ? A.sol : B.sol ?? 0;
+    const oA = A.sol === undefined ? 0 : 1 - passe(f, .05, .4), oB = B.sol === undefined ? 0 : passe(f, .6, .95); sol.material.opacity = Math.max(oA, oB) * (sombre ? .6 : .26); sol.visible = sol.material.opacity > .002; sol.position.y = oA > 0 ? A.sol : B.sol ?? 0;
     tirer.u.ombre.value = lerp(A.sol === undefined ? .3 : .1, B.sol === undefined ? .3 : .1, k);
 
+    amas.nuit.value = sombre ? clamp(Math.abs(T - 1) * 1.6) : 0;      // devant le portrait, les tuiles gardent les couleurs de la photo
     // fond, photo
     const dernierPas = i === N - 2, onde = dernierPas ? passe(f, .3, .82) : 0; teinte.lerpColors(fonds[i], fonds[i + 1], dernierPas ? +(f > .84) : passe(f, .25, .75));
     nappe.style.clipPath = `circle(${(onde * 125).toFixed(2)}% at ${((.5 + dx) * 100).toFixed(1)}% ${((.5 - dy) * 100).toFixed(1)}%)`; nappe.style.visibility = onde > 0 ? 'visible' : 'hidden'; voile.style.opacity = (1 - onde * .62).toFixed(3);      // le dernier fond s'ouvre en cercle depuis la figure
-    racine.style.setProperty('--fond', '#' + teinte.getHexString()); voile.style.transform = `translate3d(${(dx * W).toFixed(1)}px,${(-dy * HT).toFixed(1)}px,0)`;
+    racine.classList.toggle('vif', onde > .8); racine.style.setProperty('--fond', '#' + teinte.getHexString()); voile.style.transform = `translate3d(${(dx * W).toFixed(1)}px,${(-dy * HT).toFixed(1)}px,0)`;
     photoDom.style.opacity = (1 - passe(Math.abs(T - 1), .012, .09)).toFixed(3);
 
     // textes, ligne après ligne ; ils restent dans l'arbre d'accessibilité même invisibles
@@ -89,7 +92,7 @@ export async function demarrer(etat, repli) {
 
   let dernier = performance.now(), lent = 0, vivant = true, repos = 0, pair = false;
   /** Rend la page à sa version à lire : plus d'écoute, plus de style posé par la scène. */
-  const nettoyer = () => { racine.style.removeProperty('--fond'); for (const e of [...blocs.flat(), photoDom]) e.removeAttribute('style'); for (const l of blocs) l.cache = false; };
+  const nettoyer = () => { racine.classList.remove('vif'); racine.style.removeProperty('--fond'); for (const e of [...blocs.flat(), photoDom]) e.removeAttribute('style'); for (const l of blocs) l.cache = false; };
   const panne = () => { if (!vivant) return; const ou = chap[actif]; vivant = false; fin.abort(); nettoyer(); repli(); tirer.vider(); renderer.dispose(); ou?.scrollIntoView({ behavior: 'instant' }); };
   function image(now) {
     if (!vivant) return; requestAnimationFrame(image); const brut = now - dernier, dt = Math.min(.05, brut / 1000);
@@ -102,6 +105,7 @@ export async function demarrer(etat, repli) {
     lent = repos > 240 ? 0 : brut > 37 && brut < 250 ? lent + 1 : Math.max(0, lent - .5);     // sous 27 images par seconde, on réduit la définition ; un écran bridé à 30 garde la sienne
     if (lent > 30) { lent = 0; if (tirer.alleger()) return; if (dpr > 1) { dpr = Math.max(1, dpr - .35); renderer.setPixelRatio(dpr); renderer.setSize(W, HT, false); } }
   }
+  etat.theme = s => { sombre = s; eclairer(); if (racine.classList.contains('scene')) { poser(palier(t)); tirer.rendre(scene, cam, temps); } };
   const index = $('#index'), chapitre = () => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch {} return CHAPITRES.indexOf(document.getElementById(id)?.closest('section')?.id); };
   ecoute(window, 'resize', mesurer); mesurer(true); document.fonts?.ready.then(() => vivant && mesurer()); ecoute(window, 'load', mesurer);
   if (matchMedia('(hover:hover)').matches && !calme) ecoute(window, 'pointermove', e => { souris.X = e.clientX / W * 2 - 1; souris.Y = e.clientY / HT * 2 - 1; });
@@ -113,5 +117,5 @@ export async function demarrer(etat, repli) {
   t = lire(); poser(palier(t)); renderer.compile(scene, cam); poser(palier(t)); tirer.rendre(scene, cam, temps);
   racine.classList.add('pret'); requestAnimationFrame(n => { dernier = n; image(n); });
   // banc d'essai : fige la boucle et photographie une position du récit
-  window.__banc = { pose: (x, s = 3) => { vivant = false; placer(x); t = calme ? Math.round(x) : x; temps = s; eveil = 1; poser(palier(t)); tirer.rendre(scene, cam, temps); }, infos: () => ({ t, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }), scene, cam, renderer, photo: tirer };
+  window.__banc = { theme: etat.theme, pose: (x, s = 3) => { vivant = false; placer(x); t = calme ? Math.round(x) : x; temps = s; eveil = 1; poser(palier(t)); tirer.rendre(scene, cam, temps); }, infos: () => ({ t, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }), scene, cam, renderer, photo: tirer };
 }

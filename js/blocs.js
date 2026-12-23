@@ -17,10 +17,11 @@ function brique(k) {
   const g = new THREE.InstancedBufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('coin', new THREE.Float32BufferAttribute(c, 3)); g.setIndex(idx); return g;
 }
 const TETE = `#include <common>
-attribute vec3 coin; attribute vec4 iLieu, iTaille, iTour, iTeinte; varying vec4 vTeinte; varying float vEclat;
+attribute vec3 coin; attribute vec4 iLieu, iTaille, iTour, iTeinte; varying vec4 vTeinte; varying float vEclat; uniform float nuit;
 vec3 tourner( vec3 v ){ return v + 2.0 * cross( iTour.xyz, cross( iTour.xyz, v ) + iTour.w * v ); }`;
 const PLACE = `vec3 transformed = tourner( coin * max( iTaille.xyz - iLieu.w, 0.0 ) + position * min( vec3( iLieu.w ), iTaille.xyz ) ) + iLieu.xyz;`;
-const patcher = s => { s.vertexShader = s.vertexShader.replace('#include <common>', TETE).replace('#include <beginnormal_vertex>', 'vec3 objectNormal = tourner( normal );').replace('#include <begin_vertex>', PLACE + '\nvTeinte = iTeinte; vEclat = iTaille.w;'); };
+const nuit = { value: 0 }, patcher = s => { s.vertexShader = s.vertexShader.replace('#include <common>', TETE).replace('#include <beginnormal_vertex>', 'vec3 objectNormal = tourner( normal );').replace('#include <begin_vertex>', PLACE + '\nfloat clarte = max( iTeinte.r, max( iTeinte.g, iTeinte.b ) ); vTeinte = iTeinte; vTeinte.rgb += vec3( .092, .1, .114 ) * nuit * pow( 1.0 - min( clarte, 1.0 ), 2.0 ); vEclat = iTaille.w;');      // de nuit, les blocs noirs passent au graphite pour se détacher du fond
+  s.uniforms.nuit = nuit; };
 
 export function blocs(n, gros) {
   const mat = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 0, roughness: .42, clearcoat: .55, clearcoatRoughness: .22 });
@@ -43,7 +44,7 @@ export function blocs(n, gros) {
     for (let i = 0; i < n; i += t) r.push(...id.slice(i, i + t).sort((p, q) => p[1] - q[1])); return Uint32Array.from(r, e => e[2]);
   });
   return {
-    groupe, mat, apparier,
+    groupe, mat, apparier, nuit,
     /** Compose l'image : f = 0 figure a, 1 figure b. ua, ub : avance de chacune dans son chapitre ; ra, rb : rotation propre. */
     poser(a, b, places, f, temps, ua, ub, ra = 0, rb = 0, ampleur = 1) {
       lire(a, A.t, temps, ua); const mele = f > .0005 && b; if (mele) lire(b, B.t, temps, ub);

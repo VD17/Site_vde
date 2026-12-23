@@ -18,6 +18,7 @@
 // La version animée se met en place avant le premier affichage ; sans elle, la page reste un document ordinaire.
 (() => { let choix = null; try { choix = localStorage.getItem('version'); } catch {} const q = new URLSearchParams(location.search).get('version'); if (q) choix = q;
   const calme = matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px)').matches; document.documentElement.classList.add('js');
+  let theme = null; try { theme = localStorage.getItem('theme'); } catch {} document.documentElement.dataset.theme = theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'sombre' : 'clair');
   if (choix === 'animee' || (choix !== 'texte' && !calme)) { document.documentElement.classList.add('scene'); for (const f of ['vendor/three.min.js', 'js/scene.js', 'js/core.js', 'js/studio.js', 'js/rendu.js', 'js/blocs.js', 'js/figures.js', 'js/recit.js']) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: f })); } })();
 </script>
 </head>
@@ -29,11 +30,12 @@
 <header>
   <a class="nom" href="#home">Vishal Desai</a>
   <nav aria-label="Quick links"><a class="langue" data-court="FR" href="./" lang="fr" hreflang="fr">Français</a><a href="#contact">Contact</a></nav>
+  <button class="theme" aria-label="Switch to dark mode" data-sombre="Switch to dark mode" data-clair="Switch to light mode"><svg class="lune" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="soleil" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button>
   <button class="ouvre" aria-label="Open menu" aria-haspopup="dialog" aria-controls="index">Menu</button>
 </header>
 
 <dialog id="index" aria-label="Menu">
-  <button class="ferme">Close</button>
+  <div class="haut"><button class="theme" aria-label="Switch to dark mode" data-sombre="Switch to dark mode" data-clair="Switch to light mode"><svg class="lune" viewBox="0 0 256 256" aria-hidden="true"><path d="M236.37,139.4a12,12,0,0,0-12-3A84.07,84.07,0,0,1,119.6,31.59a12,12,0,0,0-15-15A108.86,108.86,0,0,0,49.69,55.07,108,108,0,0,0,136,228a107.09,107.09,0,0,0,64.93-21.69,108.86,108.86,0,0,0,38.44-54.94A12,12,0,0,0,236.37,139.4Zm-49.88,47.74A84,84,0,0,1,68.86,69.51,84.93,84.93,0,0,1,92.27,48.29Q92,52.13,92,56A108.12,108.12,0,0,0,200,164q3.87,0,7.71-.27A84.79,84.79,0,0,1,186.49,187.14Z"/></svg><svg class="soleil" viewBox="0 0 256 256" aria-hidden="true"><path d="M116,36V20a12,12,0,0,1,24,0V36a12,12,0,0,1-24,0Zm80,92a68,68,0,1,1-68-68A68.07,68.07,0,0,1,196,128Zm-24,0a44,44,0,1,0-44,44A44.05,44.05,0,0,0,172,128ZM51.51,68.49a12,12,0,1,0,17-17l-12-12a12,12,0,0,0-17,17Zm0,119-12,12a12,12,0,0,0,17,17l12-12a12,12,0,1,0-17-17ZM196,72a12,12,0,0,0,8.49-3.51l12-12a12,12,0,0,0-17-17l-12,12A12,12,0,0,0,196,72Zm8.49,115.51a12,12,0,0,0-17,17l12,12a12,12,0,0,0,17-17ZM48,128a12,12,0,0,0-12-12H20a12,12,0,0,0,0,24H36A12,12,0,0,0,48,128Zm80,80a12,12,0,0,0-12,12v16a12,12,0,0,0,24,0V220A12,12,0,0,0,128,208Zm108-92H220a12,12,0,0,0,0,24h16a12,12,0,0,0,0-24Z"/></svg></button><button class="ferme">Close</button></div>
   <nav>
     <ul class="grands"><li><a href="#home">Home</a></li><li><a href="#about">Profile</a></li></ul>
     <div><h2>Skills</h2><ul><li><a href="#skills">Network</a></li><li><a href="#securite">Security</a></li><li><a href="#identites">Identity</a></li><li><a href="#automatisation">Automation</a></li><li><a href="#cloud">Cloud</a></li></ul></div>
@@ -55,7 +57,7 @@
   <div class="hg pile"><h2 id="t-about"><span>Profile</span><em>from network to SOC</em></h2>
   <p>Cybersecurity and network engineer at Lutessa since July 2026, after four years in consulting at SAYCURIT. Today I deploy Extreme Networks infrastructure, Netskope access and Evertrust PKI.</p>
   <p>Before that: EDR and XDR, identity management, SIEM, DLP, firewalls, audits and incident response, with Zero Trust as the common thread. I have also trained technicians and students since 2021.</p>
-  <p class="liens"><a class="filet" href="CV_Vishal_DESAI_FR.pdf" download>CV in French</a><a class="filet" href="CV_Vishal_DESAI_EN.pdf" download>CV in English</a></p></div>
+  <p class="liens"><a class="filet cv" href="CV_Vishal_DESAI_FR.pdf" download aria-label="CV in French" title="CV in French">CV<img src="images/drapeaux/fr.svg" width="28" height="21" alt=""></a><a class="filet cv" href="CV_Vishal_DESAI_EN.pdf" download aria-label="CV in English" title="CV in English">CV<img src="images/drapeaux/gb.svg" width="28" height="21" alt=""></a></p></div>
   <img class="portrait" src="images/portrait.webp" width="800" height="1040" alt="Portrait of Vishal Desai in a navy suit and glasses">
 </div></div></section>
 
@@ -174,7 +176,7 @@
   <div class="mg pile"><h2 id="t-contact"><span>Contact</span><em>open to opportunities</em></h2>
   <p class="adresse"><a href="mailto:desai.vishal@outlook.fr?subject=Contact%20Portfolio">desai.vishal@outlook.fr</a></p>
   <p class="liens"><a class="filet" href="https://www.linkedin.com/in/vishaldesai-cybersecurity/">LinkedIn</a><a class="filet" href="https://github.com/VD17">GitHub</a></p>
-  <p class="liens"><a class="filet" href="CV_Vishal_DESAI_FR.pdf" download>CV in French</a><a class="filet" href="CV_Vishal_DESAI_EN.pdf" download>CV in English</a></p></div>
+  <p class="liens"><a class="filet cv" href="CV_Vishal_DESAI_FR.pdf" download aria-label="CV in French" title="CV in French">CV<img src="images/drapeaux/fr.svg" width="28" height="21" alt=""></a><a class="filet cv" href="CV_Vishal_DESAI_EN.pdf" download aria-label="CV in English" title="CV in English">CV<img src="images/drapeaux/gb.svg" width="28" height="21" alt=""></a></p></div>
 </div></div></section>
 </main>
 <footer class="fixe"><button class="bascule filet" data-version="animee">See the animated version</button></footer>

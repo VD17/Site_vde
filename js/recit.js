@@ -20,4 +20,5 @@ export const CAMERA = [
   { az: 24, el: 17, r: 31, l: 41, c: [0, -6, 0], dx: .16, dy: 0, tour: .4, sol: -31.2 },
   { az: -26, el: 6, r: 36, l: 35, c: [0, 0, 0], lib: 1, tour: .6 },
 ];
+export const NUIT = ['#111215', '#15161a', '#0f1114', '#131417', '#101216', '#14151a', '#0f1217', '#131417', '#111317', '#15161a', '#0f1114', '#131418', '#15161a', '#101216', '#ff4a1c'];
 export const FONDS = ['#e8eaec', '#f1f2f3', '#e1e4e7', '#eceded', '#dfe2e5', '#eceeef', '#d9dee3', '#eceded', '#e3e5e8', '#eff0f1', '#e1e4e7', '#e9ebec', '#eff0f1', '#e1e4e7', '#ff4a1c'];
