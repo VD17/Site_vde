@@ -1,43 +1,23 @@
-// Le récit : où se trouve chaque pièce, où se tient la caméra et quel décor l'entoure, chapitre par chapitre.
+// Le récit : d'où l'on regarde chaque figure et sur quel fond, chapitre par chapitre.
 export const CHAPITRES = ['home', 'about', 'skills', 'securite', 'identites', 'automatisation', 'cloud', 'experience', 'saycurit', 'formateur', 'certifications', 'projects', 'harmony', 'proxmox', 'contact'];
-export const N = CHAPITRES.length, LOIN = 190;
-
-// Vue éclatée : rang de chaque pièce sur l'axe, du fond (-) vers l'avant (+)
-const RANG = { fond: -104, platine: -86, rouage: -66, levier: -50, disque4: -38, disque3: -30, disque2: -22, disque1: -14, penes: 2, came: 14, chassis: -4, couronne: 44, visCouronne: 60, index: 52, cadran: 80, bouton: 98 };
-// Partition : décalages par chapitre (nombre = axe Z, tableau = x, y, z). Ce qui n'est pas cité vaut 0 : pièce à sa place.
-const suite = (nom, o) => { const r = RANG[nom]; return Array.from({ length: N }, (_, i) => { const v = o[i] ?? (i === 6 ? r : i === 7 ? r * .52 : i === 8 ? r * .26 : 0); return Array.isArray(v) ? v : [0, 0, v]; }); };
-const devant = z2 => ({ 2: z2, 3: LOIN + z2, 4: LOIN + z2, 5: LOIN + z2 });
-export const PARTITION = {                                                  // [décalages, ordre de départ : 0 = coeur, 1 = extérieur]
-  bouton: [suite('bouton', devant(66)), 1], cadran: [suite('cadran', devant(52)), .92], index: [suite('index', devant(36)), .8], visCouronne: [suite('visCouronne', devant(40)), .86], couronne: [suite('couronne', devant(22)), .7],
-  chassis: [suite('chassis', { 3: -LOIN, 4: -LOIN, 5: -LOIN }), .5], came: [suite('came', { 3: 0, 4: LOIN, 5: LOIN }), .55], penes: [suite('penes', { 4: LOIN, 5: LOIN }), .45],
-  disque1: [suite('disque1', { 5: LOIN }), .4], disque2: [suite('disque2', { 5: LOIN }), .36], disque3: [suite('disque3', { 5: LOIN }), .32], disque4: [suite('disque4', { 5: LOIN }), .28], levier: [suite('levier', { 5: LOIN }), .42],
-  rouage: [suite('rouage', { 4: -LOIN }), .2], platine: [suite('platine', { 4: -LOIN }), .15], fond: [suite('fond', { 3: 0, 4: -LOIN, 5: -LOIN }), .1],
-};
-
-// Caméra : az/el en degrés, r et l = demi-hauteur et demi-largeur de l'objet (mm), c = point visé, roll,
-// lib = 1 : l'objet se centre dans la place laissée par le texte ; sinon dx/dy = sa place dans l'écran (+ : à droite, + : en haut),
-// v/vg/vd = voiles derrière le texte, p = réglages en portrait (l'objet y est toujours cadré au-dessus du texte)
+export const N = CHAPITRES.length;
+// az/el : angles de vue en degrés ; r, l : demi-hauteur et demi-largeur de la figure ; c : point visé ; tour : rotation de la figure pendant le chapitre (radians)
+// lib = 1 : la figure se centre dans la place laissée par le texte, sinon dx/dy ; sol : hauteur du sol qui reçoit l'ombre ; p : réglages en portrait
 export const CAMERA = [
-  { az: -24, el: 12, r: 61, l: 66, c: [0, 0, 0], roll: 0, lib: 1, env: -20, v: .7 },
-  { az: 38, el: 8, r: 72, l: 58, c: [0, 0, 0], roll: 0, lib: 1, v: 0, p: { r: 62 } },
-  { az: -56, el: 14, r: 66, l: 84, c: [0, 0, 26], roll: 0, dx: 0, dy: .06, v: 1, p: { r: 64, l: 74 } },
-  { az: -24, el: 14, r: 60, l: 60, c: [0, 0, 0], roll: 0, lib: 1, vg: .8, v: .6 },
-  { az: 26, el: 16, r: 27, l: 30, c: [3, 3, -3], roll: 0, lib: 1, vd: .8, v: .6 },
-  { az: -22, el: 26, r: 47, l: 48, c: [2, -2, -12], roll: 12, dx: .22, dy: -.02, vg: .5, v: .8 },
-  { az: 58, el: 13, r: 74, l: 128, c: [0, 0, 0], roll: -8, dx: .035, dy: -.01, env: -40, v: .9, p: { az: 56, el: 12, r: 122, l: 92, c: [0, 0, 0], roll: 82 } },
-  { az: 132, el: 14, r: 68, l: 84, c: [0, 0, 0], roll: 0, lib: 1, vg: .7, v: .5 },
-  { az: 226, el: 12, r: 66, l: 76, c: [0, 0, 0], roll: 0, lib: 1, vd: .8, v: .5 },
-  { az: 322, el: 16, r: 62, l: 66, c: [0, 0, 0], roll: 0, lib: 1, vg: .7, v: .5 },
-  { az: 530, el: 6, r: 61, l: 64, c: [0, 0, 0], roll: 0, lib: 1, vg: .6, v: .5 },
-  { az: 692, el: 14, r: 37, l: 36, c: [0, 0, 0], roll: 0, lib: 1, vg: .5, v: .6 },
-  { az: 690, el: 16, r: 37, l: 38, c: [0, 0, 0], roll: 0, dx: -.12, dy: 0, vd: .4, v: .8 },
-  { az: 746, el: 15, r: 38, l: 38, c: [0, 0, 0], roll: 0, dx: .16, dy: 0, v: .9 },
-  { az: 738, el: 9, r: 66, l: 100, c: [-34, 0, 14], roll: 0, lib: 1, v: 0 },
+  { az: 0, el: 6, r: 35, l: 38, c: [0, 0, 0], lib: 1, tour: .7, ph: .9 },
+  { az: 0, el: 0, r: 30, l: 24, c: [0, 0, 0], photo: 1, tour: 0 },
+  { az: -24, el: 27, r: 48, l: 54, c: [0, -1, 0], dx: -.035, dy: .055, tour: .8, sol: -25.4, p: { r: 40 } },
+  { az: 50, el: 15, r: 34, l: 47, c: [-2, 0, -4], lib: 1, tour: .25, sol: -30.6 },
+  { az: -26, el: 5, r: 39, l: 31, c: [0, 1, 0], lib: 1, tour: .5 },
+  { az: -26, el: 32, r: 30, l: 45, c: [0, 0, 0], dx: .12, dy: .02, tour: .3, sol: -19 },
+  { az: -24, el: 13, r: 36, l: 45, c: [2, -2, 0], dx: -.02, dy: .02, ph: .8, tour: .4, sol: -32.6 },
+  { az: 10, el: 14, r: 29, l: 47, c: [0, 0, 0], lib: 1, tour: .5, sol: -36 },
+  { az: -14, el: 15, r: 34, l: 46, c: [0, 0, -12], lib: 1, tour: .3, sol: -30.2 },
+  { az: -20, el: 27, r: 34, l: 50, c: [2, -8, -10], lib: 1, tour: .4, sol: -23 },
+  { az: -18, el: 20, r: 38, l: 33, c: [0, 0, 0], lib: 1, tour: .9, sol: -29.6 },
+  { az: -20, el: 38, r: 30, l: 42, c: [0, 2, 0], lib: 1, tour: .3, sol: -3 },
+  { az: -22, el: 12, r: 41, l: 38, c: [0, 4, 0], dx: -.16, dy: 0, tour: .4, sol: -33.4 },
+  { az: 24, el: 17, r: 31, l: 41, c: [0, -6, 0], dx: .16, dy: 0, tour: .4, sol: -31.2 },
+  { az: -26, el: 6, r: 36, l: 35, c: [0, 0, 0], lib: 1, tour: .6 },
 ];
-// Décor (decor.js), teinte que le métal en reçoit
-export const DECORS = [
-  ['email', [.70, .82, 1.08]], ['porcelaine', [1, 1.01, 1.03]], ['maille', [.80, .88, 1]], ['moletage', [.82, .88, .97]], ['sillons', [.94, .80, .62]], ['denture', [.72, .90, .96]], ['nuee', [.86, .87, 1.06]],
-  ['velours', [.70, .80, 1.08]], ['graphite', [.90, .92, .96]], ['terre', [1, .80, .70]], ['rubis', [.98, .80, .82]], ['vitrine1', [.76, .96, .87]], ['vitrine2', [1, .85, .66]], ['vitrine3', [.74, .84, 1.06]], ['aube', [1.04, 1.01, .98]]];
-export const CLAIRS = new Set([1, 14]);
-export const ETIQUETTES = [                                                 // vue éclatée : pièce, nom, rayon du bord, côté (1 = haut ou droite), côté en portrait
-  ['couronne', 'Réseau', 46, -1], ['penes', 'Sécurité', 60, 1], ['disque2', 'Identités', 62, 1, -1], ['rouage', 'Automatisation', 34, -1], ['platine', 'Cloud', 46, 1]];
+export const FONDS = ['#e8eaec', '#f1f2f3', '#e1e4e7', '#eceded', '#dfe2e5', '#eceeef', '#d9dee3', '#eceded', '#e3e5e8', '#eff0f1', '#e1e4e7', '#e9ebec', '#eff0f1', '#e1e4e7', '#ff4a1c'];

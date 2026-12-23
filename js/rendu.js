@@ -30,7 +30,7 @@ void main(){ vec4 s = vec4( 0.0 ); for( int i = 0; i < 4; i++ ){ vec4 c = textur
 const FLOU = `varying vec2 vUv; uniform sampler2D src; uniform vec2 pas;
 void main(){ vec4 s = texture2D( src, vUv ) * .1964; s += ( texture2D( src, vUv + pas * 1.4118 ) + texture2D( src, vUv - pas * 1.4118 ) ) * .2969; s += ( texture2D( src, vUv + pas * 3.2941 ) + texture2D( src, vUv - pas * 3.2941 ) ) * .0945; s += ( texture2D( src, vUv + pas * 5.1765 ) + texture2D( src, vUv - pas * 5.1765 ) ) * .0104; gl_FragColor = s; }`;
 const TIRAGE = OUVRIR + `
-varying vec2 vUv; uniform sampler2D src, occ, vif, large; uniform vec2 pas, dec; uniform float ombre, halo, avecOcc, temps; uniform vec3 encre; uniform vec4 sol; uniform float miroir;
+varying vec2 vUv; uniform sampler2D src, occ, vif, large; uniform vec2 pas, dec; uniform float ombre, halo, avecOcc, temps; uniform vec3 encre;
 float gris( vec2 p ){ return fract( sin( dot( p, vec2( 12.9898, 78.233 ) ) ) * 43758.5453 ); }
 void main(){
   vec4 c = texture2D( src, vUv ); vec3 l = c.a > .003 ? ouvrir( c.rgb / c.a ) : vec3( 0.0 );
@@ -42,14 +42,7 @@ void main(){
   vec3 v = texture2D( vif, vUv ).rgb * .55 + texture2D( large, vUv ).rgb * .45; v = 1.0 - exp( -v * halo );
   float o = texture2D( large, vUv + dec ).a; o = ombre * o * ( 2.0 - o ) * .62 * ( 1.0 - c.a );                 // ombre portée, derrière l'objet
   vec3 rvb = gl_FragColor.rgb * c.a; rvb = rvb + v * ( 1.0 - rvb ) + encre * o; rvb += ( gris( gl_FragCoord.xy + temps ) - .5 ) * .014 * c.a;
-  float x = ( vUv.x - sol.x ) / sol.z, m = 0.0; vec3 s = vec3( 0.0 );                                            // reflet du socle dans la table
-  if( miroir > 0.0 && abs( x ) < 1.0 && c.a < 1.0 ){ float bord = sol.y - sol.w * sqrt( 1.0 - x * x ), d = bord - vUv.y;
-    if( d > -.004 && d < .3 ){ vec4 t = vec4( 0.0 ); for( int i = 0; i < 9; i++ ){ float k = float( i ) - 4.0; t += texture2D( src, vec2( vUv.x + k * d * .006, bord + d + k * d * .022 ) ); } t /= 9.0; gl_FragColor = vec4( ouvrir( t.rgb / max( t.a, .01 ) ), 1.0 );
-      #include <tonemapping_fragment>
-      #include <colorspace_fragment>
-      m = miroir * exp( -max( d, 0.0 ) * 11.0 ) * t.a * smoothstep( 1.0, .9, abs( x ) ) * ( 1.0 - c.a ); s = gl_FragColor.rgb * m; } }
-  rvb += s;
-  float a = clamp( c.a + o + m + max( v.r, max( v.g, v.b ) ) * ( 1.0 - c.a ), 0.0, 1.0 ); gl_FragColor = vec4( min( max( rvb, 0.0 ), a ), a );
+  float a = clamp( c.a + o + max( v.r, max( v.g, v.b ) ) * ( 1.0 - c.a ), 0.0, 1.0 ); gl_FragColor = vec4( min( max( rvb, 0.0 ), a ), a );
 }`;
 
 export function tirage(renderer, { echantillons = 4, occlusion = true } = {}) {
@@ -59,7 +52,7 @@ export function tirage(renderer, { echantillons = 4, occlusion = true } = {}) {
   const U = v => ({ value: v }), plan = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)), scene = new THREE.Scene(), cam = new THREE.Camera(); plan.frustumCulled = false; scene.add(plan);
   const mOcc = passe({ prof: U(image.depthTexture), inv: U(new THREE.Matrix4()), pas: U(new THREE.Vector2()), rayon: U(5), echelle: U(1) }, OCCLUSION);
   const mVif = passe({ src: U(image.texture), pas: U(new THREE.Vector2()) }, VIF), mFlou = passe({ src: U(null), pas: U(new THREE.Vector2()) }, FLOU);
-  const mFin = passe({ src: U(image.texture), occ: U(occ.texture), vif: U(q[0].texture), large: U(s[0].texture), pas: U(new THREE.Vector2()), dec: U(new THREE.Vector2(-.016, .034)), ombre: U(.6), halo: U(.5), avecOcc: U(+occlusion), temps: U(0), encre: U(new THREE.Vector3()), sol: U(new THREE.Vector4()), miroir: U(0) }, TIRAGE, { toneMapped: true });
+  const mFin = passe({ src: U(image.texture), occ: U(occ.texture), vif: U(q[0].texture), large: U(s[0].texture), pas: U(new THREE.Vector2()), dec: U(new THREE.Vector2(-.016, .034)), ombre: U(.6), halo: U(.5), avecOcc: U(+occlusion), temps: U(0), encre: U(new THREE.Vector3()) }, TIRAGE, { toneMapped: true });
   const taille = new THREE.Vector2(); let L = 0, H = 0;
   const vers = (m, c) => { plan.material = m; renderer.setRenderTarget(c); renderer.render(scene, cam); };
   const flouter = (a, b, src, k = 1) => { mFlou.uniforms.src.value = src.texture; mFlou.uniforms.pas.value.set(k / a.width, 0); vers(mFlou, b); mFlou.uniforms.src.value = b.texture; mFlou.uniforms.pas.value.set(0, k / a.height); vers(mFlou, a); };

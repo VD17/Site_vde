@@ -5,38 +5,35 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vishal Desai, cybersecurity and network engineer</title>
 <meta name="description" content="Vishal Desai, cybersecurity and network engineer in Paris. SASE, EDR/XDR, IAM, NGFW, PKI and Zero Trust. Experience, certifications and projects.">
-<meta name="theme-color" content="#071033">
+<meta name="theme-color" content="#e8eaec">
 <link rel="canonical" href="https://vishal-desai.fr/en.html"><link rel="alternate" hreflang="fr" href="https://vishal-desai.fr/"><link rel="alternate" hreflang="en" href="https://vishal-desai.fr/en.html">
 <meta property="og:type" content="website"><meta property="og:locale" content="en_GB"><meta property="og:url" content="https://vishal-desai.fr/en.html">
 <meta property="og:title" content="Vishal Desai, cybersecurity and network engineer">
-<meta property="og:description" content="Skills, experience, certifications and projects, told by a lock that comes apart.">
+<meta property="og:description" content="Skills, experience, certifications and projects, told by thousands of blocks that keep rearranging.">
 <meta property="og:image" content="https://vishal-desai.fr/images/partage.jpg"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%231f45c8'/><circle cx='50' cy='50' r='19' fill='%23e9edf3'/><path d='M50 6v18' stroke='%23fff' stroke-width='7'/></svg>">
-<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23101114'/><circle cx='32' cy='32' r='15' fill='%23ff4416'/></svg>">
+<link rel="preload" href="fonts/host-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 <script>
 // La version animée se met en place avant le premier affichage ; sans elle, la page reste un document ordinaire.
 (() => { let choix = null; try { choix = localStorage.getItem('version'); } catch {} const q = new URLSearchParams(location.search).get('version'); if (q) choix = q;
   const calme = matchMedia('(prefers-reduced-motion: reduce), (max-height: 480px)').matches; document.documentElement.classList.add('js');
-  if (choix === 'animee' || (choix !== 'texte' && !calme)) { document.documentElement.classList.add('scene'); for (const f of ['vendor/three.min.js', 'js/scene.js', 'js/core.js', 'js/studio.js', 'js/serrure.js', 'js/maquettes.js', 'js/decor.js', 'js/recit.js']) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: f })); } })();
+  if (choix === 'animee' || (choix !== 'texte' && !calme)) { document.documentElement.classList.add('scene'); for (const f of ['vendor/three.min.js', 'js/scene.js', 'js/core.js', 'js/studio.js', 'js/rendu.js', 'js/blocs.js', 'js/figures.js', 'js/recit.js']) document.head.append(Object.assign(document.createElement('link'), { rel: 'modulepreload', href: f })); } })();
 </script>
 </head>
 <body>
 <a class="evite" href="#about">Skip to content</a>
-<canvas id="decor" aria-hidden="true"></canvas>
-<div id="voile" aria-hidden="true"></div>
-<div id="geants" aria-hidden="true"><span class="g-prenom" data-c="0" data-p="12" data-x="-10">VISHAL</span><span class="g-nom" data-c="0" data-p="22" data-x="-4">DESAI</span></div>
+<div id="nappe" aria-hidden="true"></div><div id="voile" aria-hidden="true"></div>
 <canvas id="scene" aria-hidden="true"></canvas>
 
 <header>
-  <button class="ouvre" aria-label="Open menu" aria-haspopup="dialog" aria-controls="index"><svg viewBox="-24 -24 48 48" aria-hidden="true"></svg><span>Menu</span></button>
   <a class="nom" href="#home">Vishal Desai</a>
-  <nav aria-label="Quick links"><a class="langue" data-court="FR" href="./" lang="fr" hreflang="fr">Français</a><a class="filet" href="#contact">Contact</a></nav>
+  <nav aria-label="Quick links"><a class="langue" data-court="FR" href="./" lang="fr" hreflang="fr">Français</a><a href="#contact">Contact</a></nav>
+  <button class="ouvre" aria-label="Open menu" aria-haspopup="dialog" aria-controls="index">Menu</button>
 </header>
 
 <dialog id="index" aria-label="Menu">
-  <button class="ferme"><i aria-hidden="true"></i><span>Close</span></button>
-  <svg viewBox="-110 -110 220 220" aria-hidden="true"></svg>
+  <button class="ferme">Close</button>
   <nav>
     <ul class="grands"><li><a href="#home">Home</a></li><li><a href="#about">Profile</a></li></ul>
     <div><h2>Skills</h2><ul><li><a href="#skills">Network</a></li><li><a href="#securite">Security</a></li><li><a href="#identites">Identity</a></li><li><a href="#automatisation">Automation</a></li><li><a href="#cloud">Cloud</a></li></ul></div>
@@ -47,13 +44,11 @@
   <button class="bascule filet" data-version="texte">Read without animation</button>
 </dialog>
 
-<div id="etiquettes" aria-hidden="true"></div>
-
 <main>
 <section id="home" aria-labelledby="t-home"><div class="tient"><div class="texte">
-  <div class="bg pile"><h1 id="t-home"><span class="lu">Vishal Desai</span><em>Cybersecurity and network engineer</em></h1>
+  <div class="bg pile"><h1 id="t-home"><span>Vishal</span> <span>Desai</span><em>Cybersecurity and network engineer</em></h1>
   <p class="chapo">Four years in consulting, now at Lutessa in Paris.</p></div>
-  <img class="fixe piece" src="images/serrure.webp" width="1200" height="1000" alt="Round steel safe lock with a blue enamel dial">
+  <img class="fixe piece" src="images/noyau.webp" width="1200" height="1000" alt="Sphere of black blocks opening onto an orange core">
 </div></div></section>
 
 <section id="about" aria-labelledby="t-about"><div class="tient"><div class="texte">
@@ -66,37 +61,37 @@
 
 <section id="skills" aria-labelledby="t-skills"><div class="tient"><div class="texte">
   <h2 id="t-skills" class="bg"><span>Network</span><em>and infrastructure</em></h2>
-  <div class="bd pile"><p>The outer ring holds the whole lock together. In an information system, that is the network: it connects, segments and filters.</p>
+  <div class="bd pile"><p>Core, distribution, access: everything in an information system goes through the network. It connects, segments and filters.</p>
   <ul class="mots"><li>NGFW</li><li>IPsec and SSL VPN</li><li>SASE and SSE</li><li>CASB</li><li>ZTNA</li><li>SD-WAN</li><li>Switching and <nobr>Wi-Fi</nobr></li><li>Active Directory</li><li>CCNA</li></ul></div>
-  <img class="fixe piece" src="images/reseau.webp" width="1200" height="1000" alt="Ring and dial of the lock being taken apart" loading="lazy">
+  <img class="fixe piece" src="images/reseau.webp" width="1200" height="1000" alt="Three-tier network: one core, four distribution nodes, eight access nodes" loading="lazy">
 </div></div></section>
 
 <section id="securite" aria-labelledby="t-securite"><div class="tient"><div class="texte">
   <div class="mg pile"><h2 id="t-securite"><span>Security</span><em>offensive and defensive</em></h2>
-  <p>Eight bolts hold the door, and every one of them counts. Defence works the same way: detect, block, respond, and test yourself before someone else does.</p>
+  <p>A wall is not enough if it does not react. Detect, block, respond, and test yourself before someone else does.</p>
   <ul class="mots"><li>SIEM</li><li>EDR and XDR</li><li>SOC</li><li>Incident response</li><li>Pentest</li><li>DLP</li><li>Wazuh</li><li>Suricata</li><li>TheHive</li><li>Mimecast</li></ul></div>
-  <img class="fixe piece" src="images/securite.webp" width="1200" height="1000" alt="Lock mechanism with its eight bolts extended" loading="lazy">
+  <img class="fixe piece" src="images/securite.webp" width="1200" height="1000" alt="Wall of blocks stopping orange projectiles" loading="lazy">
 </div></div></section>
 
 <section id="identites" aria-labelledby="t-identites"><div class="tient"><div class="texte">
   <div class="md pile"><h2 id="t-identites"><span>Identity</span><em>and access</em></h2>
-  <p>Four wheels, one combination. When their notches line up, the lever drops and the lock is free. Access is granted the same way: the right person, the right proof, the right permission.</p>
+  <p>Know who is coming in, check it, and grant only what is needed: the right person, the right proof, the right permission.</p>
   <ul class="mots"><li>SSO and MFA</li><li>SAML</li><li>OIDC</li><li>SCIM</li><li>Zero Trust</li><li>RBAC</li><li>PAM</li><li>PKI</li></ul></div>
-  <img class="fixe piece" src="images/identites.webp" width="1200" height="1000" alt="Four combination wheels lined up under their lever" loading="lazy">
+  <img class="fixe piece" src="images/identites.webp" width="1200" height="1000" alt="Fingerprint made of blocks" loading="lazy">
 </div></div></section>
 
 <section id="automatisation" aria-labelledby="t-automatisation"><div class="tient"><div class="texte">
   <h2 id="t-automatisation" class="hg long"><span>Automation</span><em>and development</em></h2>
-  <div class="bg pile"><p>One wheel drives all the others. A script does the same job: the task once repeated by hand runs on its own, and runs the same way every time.<span class="anime"> Here, your scrolling turns the gears.</span></p>
+  <div class="bg pile"><p>The task once repeated by hand becomes a script. It runs on its own, and runs the same way every time.</p>
   <ul class="mots"><li>Python</li><li>PowerShell</li><li>Bash</li><li>Ansible</li><li>Git</li></ul></div>
-  <img class="fixe piece" src="images/automatisation.webp" width="1200" height="1000" alt="Gear train of the lock on its plate" loading="lazy">
+  <img class="fixe piece" src="images/automatisation.webp" width="1200" height="1000" alt="Endless loop where scattered blocks come out aligned" loading="lazy">
 </div></div></section>
 
 <section id="cloud" aria-labelledby="t-cloud"><div class="tient"><div class="texte">
   <h2 id="t-cloud" class="hg"><span>Cloud</span><em>and virtualisation</em></h2>
-  <div class="bd pile"><p>A virtualised infrastructure reads in layers, like this opened lock. Each has its role, and all share the same axis.</p>
+  <div class="bd pile"><p>Under the cloud there are always servers. I work on both: online services and the machines that carry them.</p>
   <ul class="mots"><li>Azure</li><li>IaaS</li><li>SaaS</li><li>Proxmox</li><li>Docker</li></ul></div>
-  <img class="fixe piece" src="images/cloud.webp" width="1200" height="1000" alt="Exploded view of the whole lock" loading="lazy">
+  <img class="fixe piece" src="images/cloud.webp" width="1200" height="1000" alt="Cloud resting on three layers of servers" loading="lazy">
 </div></div></section>
 
 <section id="experience" aria-labelledby="t-experience"><div class="tient"><div class="texte">
@@ -111,7 +106,7 @@
 </div></div></section>
 
 <section id="saycurit" aria-labelledby="t-saycurit"><div class="tient"><div class="texte">
-  <div class="md pile large"><h2 id="t-saycurit"><span>Saycurit</span><em>four years in consulting</em></h2>
+  <div class="md pile large"><h2 id="t-saycurit"><span>SAYCURIT</span><em>four years in consulting</em></h2>
   <p class="poste">Cybersecurity consultant in Paris, from September 2022 to July 2026, for banking, healthcare, industry, insurance and IT services companies.</p>
   <dl class="faits">
     <div><dt>Palo Alto</dt><dd>NGFW firewalls, Panorama, GlobalProtect, rules and migrations.</dd></div>
@@ -152,27 +147,27 @@
     <div><dt>Master's in Cybersecurity</dt><dd>ESGI Paris, 2023 to 2025. Information security, Zero Trust, SOC, incident response.</dd></div>
     <div><dt>Bachelor's in Cybersecurity</dt><dd>ESGI Paris, 2022 to 2023. Security fundamentals, system administration, secure networks.</dd></div>
   </dl></div>
-  <img class="fixe piece" src="images/platine.webp" width="1200" height="1000" alt="Back of the lock, steel plate set with ten rubies" loading="lazy">
+  <img class="fixe piece" src="images/certifications.webp" width="1200" height="1000" alt="Spiral staircase with ten steps" loading="lazy">
 </div></div></section>
 
 <section id="projects" aria-labelledby="t-projects"><div class="tient"><div class="texte">
   <div class="mg pile"><h2 id="t-projects"><span>Panther</span><em>an automated SOC</em></h2>
-  <p>Four tools orchestrated with Ansible. Wazuh collects, Suricata watches the traffic, TheHive tracks incidents, pfSense blocks. On the model, one ring for each.</p>
+  <p>Four tools orchestrated with Ansible. Wazuh collects, Suricata watches the traffic, TheHive tracks incidents, pfSense blocks.</p>
   <p class="liens"><a class="filet" href="https://github.com/VD17/PANTHERASOC">See Panther on GitHub</a></p></div>
-  <img class="fixe piece" src="images/panther.webp" width="1000" height="1000" alt="Model of Panther, an armillary sphere with four rings" loading="lazy">
+  <img class="fixe piece" src="images/panther.webp" width="1200" height="1000" alt="Radar made of blocks, swept by an orange beam" loading="lazy">
 </div></div></section>
 
 <section id="harmony" aria-labelledby="t-harmony"><div class="tient"><div class="texte">
   <h2 id="t-harmony" class="hd droit"><span>Harmony</span><em>a load balancer</em></h2>
-  <div class="bd pile"><p>Written in Rust. It distributes HTTP requests, runs health checks, limits rates and keeps logs. On the model, each ball is a request and each ramp a server.</p>
+  <div class="bd pile"><p>Written in Rust. It distributes HTTP requests, runs health checks, limits rates and keeps logs.</p>
   <p class="liens"><a class="filet" href="https://github.com/VD17/RustLoadBalancer">See Harmony on GitHub</a></p></div>
-  <img class="fixe piece" src="images/harmony.webp" width="1000" height="1000" alt="Model of Harmony, a ball distributor with four ramps" loading="lazy">
+  <img class="fixe piece" src="images/harmony.webp" width="1200" height="1000" alt="Stream of balls shared between four servers" loading="lazy">
 </div></div></section>
 
 <section id="proxmox" aria-labelledby="t-proxmox"><div class="tient"><div class="texte">
   <h2 id="t-proxmox" class="hg"><span>Proxmox</span><em>the home lab</em></h2>
   <p class="bg">A high-availability virtualisation setup: if one node fails, the others take over its machines. It also hosts IoT services and a site-to-site VPN.</p>
-  <img class="fixe piece" src="images/proxmox.webp" width="1000" height="1000" alt="Proxmox model, a rack of three servers" loading="lazy">
+  <img class="fixe piece" src="images/proxmox.webp" width="1200" height="1000" alt="Three servers sharing virtual machines" loading="lazy">
 </div></div></section>
 
 <section id="contact" aria-labelledby="t-contact"><div class="tient"><div class="texte">
