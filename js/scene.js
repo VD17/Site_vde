@@ -1,0 +1,125 @@
+// La scène : le défilement donne un temps t (0 à 14, un entier par chapitre) ; tout le reste en découle.
+import { THREE, rad } from './core.js';
+import { studio } from './studio.js';
+import { build } from './serrure.js';
+import { panther, harmony, proxmox } from './maquettes.js';
+import { decors } from './decor.js';
+import { CHAPITRES, N, PARTITION, CAMERA, DECORS, CLAIRS, ETIQUETTES } from './recit.js';
+
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), lerp = (a, b, k) => a + (b - a) * k;
+const doux = x => { x = clamp(x); return x * x * x * (x * (x * 6 - 15) + 10); }, passe = (x, a, b) => doux((x - a) / (b - a));
+const TOUR = 2 * Math.PI, racine = document.documentElement;
+
+export function demarrer(etat, surCadran, panne) {
+  const calme = matchMedia('(prefers-reduced-motion: reduce)').matches, tactile = matchMedia('(pointer:coarse)').matches, etroit = Math.min(innerWidth, innerHeight) < 600;
+  const cv = $('#scene'), toile = $('#decor'), voile = $('#voile'), D = decors(toile, DECORS.map(d => d[0]));
+  let dd = Math.min(devicePixelRatio, etroit ? 1.25 : 1.3), dpr = Math.min(devicePixelRatio, etroit ? 1.75 : 2);
+  const { renderer, scene, rig, key, rim, teinte, suivre } = studio(cv, { dpr }); if (etroit) key.shadow.mapSize.set(1024, 1024);
+  const cam = new THREE.PerspectiveCamera(24, 1, 1, 1500);
+
+  // la serrure : le châssis reste au mur, tout le reste est monté sur la porte
+  const S = build(), coffre = new THREE.Group(), gond = new THREE.Group(), porte = new THREE.Group(), H = S.P.charniere, pieces = [];
+  gond.position.set(H.x, 0, H.z); porte.position.set(-H.x, 0, -H.z); gond.add(porte); coffre.add(gond); scene.add(coffre);
+  for (const [nom, [k, ordre]] of Object.entries(PARTITION)) { const o = S.parts[nom]; (nom === 'chassis' ? coffre : porte).add(o); pieces.push({ o, k, ordre }); }
+  const maquettes = [panther(), harmony(), proxmox()]; for (const m of maquettes) scene.add(m.objet);
+
+  /* ---------- défilement et temps du récit ---------- */
+  const chap = CHAPITRES.map(id => document.getElementById(id)), textes = chap.map(s => $('.texte', s));
+  const blocs = textes.map(x => [...x.children].filter(e => !e.classList.contains('fixe')).flatMap(e => e.classList.contains('pile') ? [...e.children] : [e]).flatMap(e => /^H\d$/.test(e.tagName) ? [...e.children].filter(c => !c.classList.contains('lu')) : [e]));
+  let hauts = [], W = 0, HT = 0, portrait = false, t = 0;
+  const mesurer = () => {
+    const avant = W, ici = hauts.length ? t : null, vh = innerHeight; W = racine.clientWidth; HT = cv.clientHeight || vh; portrait = W / HT < .8;
+    hauts = chap.map(s => s.offsetTop + s.offsetHeight / 2 - vh / 2); hauts[0] = 0; hauts[N - 1] = racine.scrollHeight - vh;
+    renderer.setSize(W, HT, false); D.taille(W, HT, dd); cam.aspect = W / HT; if (ici !== null && (avant !== W || !tactile)) placer(ici);
+  };
+  const placer = (x, behavior = 'instant') => { const i = Math.min(Math.floor(x), N - 2); scrollTo({ top: lerp(hauts[i], hauts[i + 1], x - i), behavior }); };
+  const lire = () => { const y = scrollY; let i = 0; while (i < N - 2 && y > hauts[i + 1]) i++; return clamp(i + (y - hauts[i]) / (hauts[i + 1] - hauts[i]), 0, N - 1); };
+  /** Palier autour de chaque chapitre, sans jamais arrêter tout à fait le mouvement. */
+  const palier = x => { const i = Math.min(Math.floor(x), N - 2), f = x - i; return i + lerp(f, doux((f - .17) / .66), .93); };
+  // un voisin se rejoint en glissant ; plus loin, on saute, pour ne pas faire défiler toute la serrure
+  etat.aller = x => { if (!calme && Math.abs(x - t) < 1.6) placer(x, 'smooth'); else { placer(x); t = lire(); eveil = Math.max(eveil, .4); } };
+
+  const boite = $('#etiquettes'), etiq = ETIQUETTES.map(([nom, txt, r, large, haut]) => { const d = document.createElement('span'); d.textContent = txt; boite.append(d); return { nom, r, large, haut: haut || large, d }; });
+  const geants = $$('#geants>*').map(d => ({ d, j: +d.dataset.c, p: +d.dataset.p || 0, x: +d.dataset.x || 0 }));
+  const survol = new Float32Array(10), vise = new Float32Array(10); $$('.certifs li').forEach((li, i) => { li.addEventListener('pointerenter', () => { vise.fill(-.75); vise[i] = 1; }); li.addEventListener('pointerleave', () => vise.fill(0)); });
+  const cle = i => portrait ? { ...CAMERA[i], ...CAMERA[i].p } : CAMERA[i], v = new THREE.Vector3(), cible = new THREE.Vector3(), q = new THREE.Vector3(), axe = new THREE.Vector3(0, 0, 1), dirC = new THREE.Vector3(), perp = new THREE.Vector3(), souris = { x: 0, y: 0, X: 0, Y: 0 };
+  const E = { cadran: 0, verrou: 1, disques: [0, 0, 0, 0], levier: 0, rouage: 0, rubis: new Array(10).fill(0) }, DEPART = [2.6, -3.9, 5.2, -7.1];
+  let eveil = 0, temps = 0, iDecor = -1, actif = -1;
+
+  function poser(T) {
+    const i = Math.min(Math.floor(T), N - 2), f = T - i, k = doux(f) * .9 + f * .1;
+    // pièces : on démonte de l'extérieur vers le coeur, on remonte dans l'autre sens
+    for (const p of pieces) {
+      const ordre = i < 6 ? 1 - p.ordre : p.ordre, e = i >= 1 && i <= 8 ? .32 : 0, kp = doux((f - ordre * e) / (1 - e)), a = p.k[i], b = p.k[i + 1];
+      p.o.position.set(lerp(a[0], b[0], kp), lerp(a[1], b[1], kp), lerp(a[2], b[2], kp)); p.o.visible = Math.abs(p.o.position.z) < 170;
+    }
+    // mécanisme
+    E.cadran = -t * TOUR * .42 + (T > 13 ? passe(t, 13.1, 13.75) * TOUR * 1.2 : 0) + (calme ? 0 : Math.sin(temps * .22) * .05);
+    E.verrou = 1 - passe(t, 2.15, 2.33) + passe(t, 2.74, 2.98) - passe(t, 13.45, 13.72);
+    const ecart = (1 - passe(t, 3.55, 3.86)) * passe(t, 3.02, 3.4) + passe(t, 4.3, 4.6) * (1 - passe(t, 4.95, 5.05));
+    for (let n = 0; n < 4; n++) { E.disques[n] = DEPART[n] * (1 - passe(t, 3.3 + n * .05, 3.82 + n * .055)); S.parts['disque' + (n + 1)].position.z += ecart * (11 - n * 7.4); }
+    E.levier = passe(t, 4.03, 4.12) * (1 - passe(t, 4.26, 4.34)); S.parts.levier.position.z += ecart * 26;
+    E.rouage = (t - 5) * 3.2 + temps * .1;
+    for (let n = 0; n < 10; n++) { survol[n] += (vise[n] - survol[n]) * .12; E.rubis[n] = clamp(passe(t, 9.62 + n * .03, 9.7 + n * .03) * (1 - passe(t, 10.6, 10.8)) * (.8 + survol[n] * .8)); }
+    // ouverture : la porte avance d'un rien, puis tourne sur son gond
+    const ouv = passe(T, 13.55, 14), angle = -rad(104) * ouv; porte.position.z = -H.z + 3 * passe(ouv, 0, .12); gond.rotation.y = angle; S.parts.chassis.userData.gond.rotation.y = angle;
+    S.update(E);
+    // la serrure laisse la place aux maquettes : l'une sort quand l'autre entre
+    const part = passe(T, 10.12, 10.62), rev = passe(T, 13.3, 13.8); coffre.position.y = 175 * (part - rev); coffre.visible = coffre.position.y < 170;
+    const c = T <= 11 ? passe(T, 10.3, 11) - 1 : T >= 13 ? 2 + passe(T, 13, 13.6) : Math.floor(T) - 11 + passe(T % 1, .04, .96);           // tapis roulant vertical
+    maquettes.forEach((m, n) => { const w = c - n, o = m.objet; o.visible = Math.abs(w) < .97; if (!o.visible) return; o.position.y = w * (c < 0 || c > 2 ? 150 : 86); o.rotation.y = -w * 1.4; m.update(temps, clamp(t - 10.5 - n)); });
+
+    // caméra
+    const A = cle(i), B = cle(i + 1), m = c => lerp(A[c] || 0, B[c] || 0, k), geo = c => Math.exp(lerp(Math.log(A[c]), Math.log(B[c]), k));
+    cible.set(lerp(A.c[0], B.c[0], k), lerp(A.c[1], B.c[1], k), lerp(A.c[2], B.c[2], k));
+    const az = rad(m('az') + souris.x * 5), el = rad(m('el') + souris.y * 4), tg = Math.tan(rad(cam.fov / 2)), dx = portrait ? 0 : m('dx'), dy = portrait ? lerp(A.p?.dy ?? .24, B.p?.dy ?? .24, k) : m('dy');
+    const dist = Math.max(geo('r') / tg / (portrait ? .5 : .86), geo('l') / tg / cam.aspect / (portrait ? .92 : 1 - Math.abs(dx) * 1.15)) + geo('r') * .5;
+    v.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)); cam.position.copy(cible).addScaledVector(v, dist); cam.up.set(0, 1, 0); cam.lookAt(cible); cam.rotateZ(rad(m('roll')));
+    cam.near = Math.max(1, dist * .06); cam.far = dist + 500; cam.setViewOffset(W, HT, -dx * W, dy * HT, W, HT); cam.updateMatrixWorld(); suivre(cam, rad(m('env'))); rig.position.copy(cible);
+    const eo = Math.min(76, geo('l') * 1.2 + 6), sc = key.shadow.camera; if (Math.abs(sc.right - eo) > .2) { sc.left = sc.bottom = -eo; sc.right = sc.top = eo; sc.updateProjectionMatrix(); }
+
+    // décor : le suivant s'ouvre dans un diaphragme centré sur l'objet
+    const iT = Math.min(Math.floor(t), N - 2), fT = t - iT, ms = calme ? +(fT > .5) : clamp((fT - .3) / .42), aspect = W / HT, O = [dx * aspect, dy, geo('r') / (2 * tg * dist)], cote = Math.hypot(aspect / 2 + Math.abs(O[0]), .5 + Math.abs(dy)) / .85, lu = doux(eveil);
+    const fond = j => ({ nom: DECORS[j][0], u: calme ? 0 : t - j, A: j === 4 ? E.disques[0] * .3 + temps * .02 : j === 5 ? E.rouage * .25 : 0, O, lum: lu });
+    D.rendre({ t: calme ? 20 : 20 + temps, sx: souris.x, sy: -souris.y, J: .5 }, fond(iT), ms > 0 ? { ...fond(iT + 1), m: ms, cote } : null);
+    const ici = ms > .55 ? iT + 1 : iT; if (ici !== iDecor) { iDecor = ici; racine.classList.toggle('clair', CLAIRS.has(ici)); }
+    const ta = DECORS[iT][1], tb = DECORS[iT + 1][1]; teinte.color.setRGB(lerp(ta[0], tb[0], ms), lerp(ta[1], tb[1], ms), lerp(ta[2], tb[2], ms));
+    for (const [c, n] of [['--v', 'v'], ['--vg', 'vg'], ['--vd', 'vd']]) voile.style.setProperty(c, m(n).toFixed(3));
+    scene.environmentIntensity = lu; key.intensity = 2.5 * lu; rim.intensity = 1.4 * doux(eveil * 1.6);
+
+    // titres géants, entre le décor et l'objet
+    for (const g of geants) { const w = t - g.j, o = (g.j ? passe(w, -.42, -.16) : 1) * (1 - passe(w, .16, .38)); g.d.style.opacity = (o * (g.j ? .22 : 1)).toFixed(3); g.d.style.visibility = o < .004 ? 'hidden' : ''; if (!calme) g.d.style.transform = `translate3d(${(w * g.x).toFixed(2)}vw,${(-w * g.p).toFixed(2)}vh,0)`; }
+    // textes, ligne après ligne ; ils restent dans l'arbre d'accessibilité même invisibles
+    blocs.forEach((l, j) => { const u = t - j; if (Math.abs(u) > .7 && l.cache) return; l.cache = Math.abs(u) > .7; l.forEach((b, n) => {
+      const dec = Math.min(n, 5) * .024, o = (j ? passe(u, -.42 + dec, -.25 + dec) : 1) * (j === N - 1 ? 1 : 1 - passe(u, .24 + dec * .5, .4 + dec * .5));
+      b.style.opacity = o.toFixed(3); if (!calme) b.style.transform = `translate3d(0,${((1 - o) * (u < 0 ? 24 : -16)).toFixed(1)}px,0)`; }); });
+    const lu2 = Math.round(t); if (lu2 !== actif) { actif = etat.ici = lu2; textes.forEach((x, j) => x.classList.toggle('ici', j === lu2)); }
+    surCadran((-t * 360 / N).toFixed(2));
+
+    // étiquettes de la vue éclatée
+    const vis = passe(t, 5.72, 5.86) * (1 - passe(t, 6.2, 6.34)); boite.style.opacity = vis.toFixed(3);
+    if (vis > .01) { cam.getWorldDirection(dirC); perp.crossVectors(dirC, axe).normalize(); v.set(portrait ? 1 : 0, portrait ? 0 : 1, 0).applyQuaternion(cam.quaternion); if (perp.dot(v) < 0) perp.negate();
+      for (const l of etiq) { l.s = portrait ? l.haut : l.large; q.set(0, 0, S.parts[l.nom].position.z + (l.nom === 'platine' ? -15 : l.nom === 'rouage' ? -11 : l.nom === 'couronne' ? 7 : 0)).addScaledVector(perp, l.r * l.s).project(cam); l.d.className = portrait ? (l.s > 0 ? 'd' : 'g') : (l.s > 0 ? 'h' : 'b'); l.d.style.transform = `translate(${((q.x * .5 + .5) * W).toFixed(1)}px,${((.5 - q.y * .5) * HT).toFixed(1)}px)`; } }
+  }
+
+  let dernier = performance.now(), lent = 0, vivant = true;
+  function image(now) {
+    if (!vivant) return; const brut = now - dernier, dt = Math.min(.05, brut / 1000); dernier = now;
+    const but = lire(); t = calme ? Math.round(but) : lerp(t, but, 1 - Math.exp(-dt * 7)); if (Math.abs(but - t) < 1e-4) t = but;
+    eveil = calme ? 1 : Math.min(1, eveil + dt / 2.2); if (!calme) temps += dt; const s = 1 - Math.exp(-dt * 4); souris.x = lerp(souris.x, souris.X, s); souris.y = lerp(souris.y, souris.Y, s);
+    if (!$('#index').open) { poser(palier(t)); renderer.render(scene, cam); }
+    lent = brut > 24 && brut < 200 ? lent + 1 : Math.max(0, lent - .5);                    // appareil lent : on réduit la définition, jamais la fluidité
+    if (lent > 40) { lent = 0; if (dd > .8) { dd = Math.max(.75, dd - .35); D.taille(W, HT, dd); } else if (dpr > 1) { dpr = Math.max(1, dpr - .35); renderer.setPixelRatio(dpr); renderer.setSize(W, HT, false); } else if (dd > .5) { dd = .5; D.taille(W, HT, dd); } }
+    requestAnimationFrame(image);
+  }
+  addEventListener('resize', mesurer); mesurer(); document.fonts?.ready.then(mesurer); addEventListener('load', mesurer);
+  if (matchMedia('(hover:hover)').matches && !calme) addEventListener('pointermove', e => { souris.X = e.clientX / W * 2 - 1; souris.Y = e.clientY / HT * 2 - 1; });
+  document.addEventListener('focusin', e => { const j = chap.findIndex(s => s.contains(e.target) && s !== e.target); if (j >= 0 && Math.abs(lire() - j) > .22) placer(j); });   // au clavier, la scène suit le lien atteint
+  for (const c of [cv, toile]) c.addEventListener('webglcontextlost', () => { vivant = false; panne(); });
+  const j = location.hash ? chap.findIndex(s => s.querySelector(location.hash) || '#' + s.id === location.hash) : -1; if (j > 0) placer(j); if (scrollY > innerHeight) eveil = 1;
+  D.prechauffer(); t = lire(); for (const o of [coffre, ...maquettes.map(m => m.objet)]) o.visible = true; renderer.compile(scene, cam); poser(palier(t)); renderer.render(scene, cam);
+  racine.classList.add('pret'); requestAnimationFrame(n => { dernier = n; image(n); });
+  // banc d'essai : fige la boucle et photographie une position du récit
+  window.__banc = { pose: (x, s = 3) => { vivant = false; placer(x); t = calme ? Math.round(x) : x; temps = s; eveil = 1; poser(palier(t)); renderer.render(scene, cam); }, infos: () => ({ t, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }), scene, cam, S, renderer };
+}
