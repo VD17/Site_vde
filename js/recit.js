@@ -14,24 +14,25 @@ export const PARTITION = {                                                  // [
   rouage: [suite('rouage', { 4: -LOIN }), .2], platine: [suite('platine', { 4: -LOIN }), .15], fond: [suite('fond', { 3: 0, 4: -LOIN, 5: -LOIN }), .1],
 };
 
-// Caméra : az/el en degrés, r = demi-hauteur à cadrer (mm), l = demi-largeur, c = point visé, roll,
-// dx/dy = place de l'objet dans l'écran (+ : à droite, + : en haut), v/vg/vd = voiles derrière le texte, p = réglages en portrait
+// Caméra : az/el en degrés, r et l = demi-hauteur et demi-largeur de l'objet (mm), c = point visé, roll,
+// lib = 1 : l'objet se centre dans la place laissée par le texte ; sinon dx/dy = sa place dans l'écran (+ : à droite, + : en haut),
+// v/vg/vd = voiles derrière le texte, p = réglages en portrait (l'objet y est toujours cadré au-dessus du texte)
 export const CAMERA = [
-  { az: -24, el: 12, r: 62, l: 66, c: [0, 0, 0], roll: 0, dx: .215, dy: -.01, env: -20, v: .7, p: { l: 62, dy: .03 } },
-  { az: 38, el: 8, r: 78, l: 60, c: [0, 0, 0], roll: 0, dx: .1, dy: 0, v: 0, p: { r: 90, l: 86, dy: .24 } },
-  { az: -56, el: 14, r: 66, l: 84, c: [0, 0, 26], roll: 0, dx: 0, dy: .06, v: 1, p: { l: 76 } },
-  { az: -24, el: 14, r: 58, l: 58, c: [0, 0, 0], roll: 0, dx: .2, dy: 0, vg: .8, v: .6 },
-  { az: 26, el: 16, r: 27, l: 30, c: [3, 3, -3], roll: 0, dx: -.2, dy: 0, vd: .8, v: .6 },
-  { az: -22, el: 26, r: 46, l: 48, c: [2, -2, -12], roll: 12, dx: .22, dy: -.02, vg: .5, v: .8 },
-  { az: 58, el: 13, r: 74, l: 128, c: [0, 0, 0], roll: -8, dx: .035, dy: -.01, env: -40, v: .9, p: { az: 56, el: 12, r: 112, l: 66, c: [0, 0, 0], roll: 82, dy: .15 } },
-  { az: 132, el: 14, r: 80, l: 90, c: [0, 0, 0], roll: 0, dx: .225, dy: 0, vg: .7, v: .5, p: { l: 96, dy: .27 } },
-  { az: 226, el: 12, r: 74, l: 84, c: [0, 0, 0], roll: 0, dx: -.275, dy: 0, vd: .8, v: .5, p: { r: 118, l: 110, dy: .31 } },
-  { az: 322, el: 16, r: 62, l: 70, c: [0, 0, 0], roll: 0, dx: .24, dy: 0, vg: .7, v: .5 },
-  { az: 530, el: 6, r: 60, l: 66, c: [0, 0, 0], roll: 0, dx: .22, dy: -.02, vg: .6, v: .5, p: { r: 78, l: 78, dy: .28 } },
-  { az: 692, el: 14, r: 38, l: 40, c: [0, 1, 0], roll: 0, dx: .2, dy: 0, vg: .5, v: .6 },
+  { az: -24, el: 12, r: 61, l: 66, c: [0, 0, 0], roll: 0, lib: 1, env: -20, v: .7 },
+  { az: 38, el: 8, r: 72, l: 58, c: [0, 0, 0], roll: 0, lib: 1, v: 0, p: { r: 62 } },
+  { az: -56, el: 14, r: 66, l: 84, c: [0, 0, 26], roll: 0, dx: 0, dy: .06, v: 1, p: { r: 64, l: 74 } },
+  { az: -24, el: 14, r: 60, l: 60, c: [0, 0, 0], roll: 0, lib: 1, vg: .8, v: .6 },
+  { az: 26, el: 16, r: 27, l: 30, c: [3, 3, -3], roll: 0, lib: 1, vd: .8, v: .6 },
+  { az: -22, el: 26, r: 47, l: 48, c: [2, -2, -12], roll: 12, dx: .22, dy: -.02, vg: .5, v: .8 },
+  { az: 58, el: 13, r: 74, l: 128, c: [0, 0, 0], roll: -8, dx: .035, dy: -.01, env: -40, v: .9, p: { az: 56, el: 12, r: 122, l: 92, c: [0, 0, 0], roll: 82 } },
+  { az: 132, el: 14, r: 68, l: 84, c: [0, 0, 0], roll: 0, lib: 1, vg: .7, v: .5 },
+  { az: 226, el: 12, r: 66, l: 76, c: [0, 0, 0], roll: 0, lib: 1, vd: .8, v: .5 },
+  { az: 322, el: 16, r: 62, l: 66, c: [0, 0, 0], roll: 0, lib: 1, vg: .7, v: .5 },
+  { az: 530, el: 6, r: 61, l: 64, c: [0, 0, 0], roll: 0, lib: 1, vg: .6, v: .5 },
+  { az: 692, el: 14, r: 37, l: 36, c: [0, 0, 0], roll: 0, lib: 1, vg: .5, v: .6 },
   { az: 690, el: 16, r: 37, l: 38, c: [0, 0, 0], roll: 0, dx: -.12, dy: 0, vd: .4, v: .8 },
-  { az: 746, el: 15, r: 38, l: 40, c: [0, 0, 0], roll: 0, dx: .14, dy: 0, v: .9 },
-  { az: 738, el: 9, r: 92, l: 104, c: [-34, 0, 14], roll: 0, dx: .21, dy: 0, v: 0, p: { r: 84, l: 100 } },
+  { az: 746, el: 15, r: 38, l: 38, c: [0, 0, 0], roll: 0, dx: .16, dy: 0, v: .9 },
+  { az: 738, el: 9, r: 66, l: 100, c: [-34, 0, 14], roll: 0, lib: 1, v: 0 },
 ];
 // Décor (decor.js), teinte que le métal en reçoit
 export const DECORS = [

@@ -24,12 +24,14 @@ $$('nav a', index).forEach(a => { const i = CHAPITRES.indexOf(a.hash.slice(1)); 
 document.addEventListener('click', e => {
   const a = e.target.closest?.('a[href^="#"]'); if (!a) return; const menu = index.contains(a); if (menu) index.close();
   const cible = document.getElementById(a.hash.slice(1)), sec = cible?.closest('section'); if (!sec || !etat.aller || !racine.classList.contains('scene')) return;
-  e.preventDefault(); etat.aller(CHAPITRES.indexOf(sec.id)); history.replaceState(null, '', a.hash); sec.tabIndex = -1; sec.focus({ preventScroll: true });
+  e.preventDefault(); etat.aller(CHAPITRES.indexOf(sec.id)); try { history.scrollRestoration = 'manual'; if (a.hash !== location.hash) history.pushState(null, '', a.hash); } catch {}; sec.tabIndex = -1; sec.focus({ preventScroll: true });
 });
 $$('.bascule').forEach(b => b.addEventListener('click', () => {
   try { localStorage.setItem('version', b.dataset.version); } catch {}
   const u = new URL(location.href); u.searchParams.set('version', b.dataset.version); if (etat.aller) u.hash = CHAPITRES[etat.ici]; location.href = u.href;
 }));
 
-const panne = () => { racine.classList.remove('scene', 'pret', 'clair'); etat.aller = null; };
-if (racine.classList.contains('scene')) import('./scene.js').then(m => m.demarrer(etat, a => { petit.setAttribute('transform', `rotate(${a})`); }, panne)).catch(e => { console.error(e); panne(); });
+const repli = () => { racine.classList.remove('scene', 'pret', 'clair'); racine.classList.add('sans3d'); etat.aller = null; };
+// la langue change, le chapitre reste
+$('.langue').addEventListener('click', e => { if (etat.aller) e.currentTarget.href = e.currentTarget.getAttribute('href').split('#')[0] + '#' + CHAPITRES[etat.ici]; });
+if (racine.classList.contains('scene')) import('./scene.js').then(m => m.demarrer(etat, a => { petit.setAttribute('transform', `rotate(${a})`); }, repli)).catch(e => { console.error(e); repli(); });
