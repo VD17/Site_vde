@@ -85,10 +85,10 @@ function matieres() {
     acier: tour_(0xc9cbce), laiton: tour_(0xdcae5c), bleu: tour_(0x2c50ac),
     poli: vif(0xdcddde), orPoli: vif(0xe3b662), bleuPoli: vif(0x4a74d6), sombre: vif(0x3c3e43), grave: vif(0x16181c),
     rubis: clone(M.rubis, { color: 0x98063a, emissive: 0x30020e, emissiveIntensity: .3, roughness: .08 }),
-    ardoise: clone(M.cercle, { color: 0x85898f, roughness: .34, anisotropyMap: perlage(1.5), anisotropy: .3 }),
-    perle: clone(M.cercle, { color: 0xb4b6ba, roughness: .43, anisotropyMap: perlage(2), anisotropy: .28 }),
-    geneve: clone(M.cercle, { color: 0xcfd1d4, roughness: .3, anisotropyMap: null, anisotropy: .55, anisotropyRotation: rad(62), normalMap: cotes, normalScale: V2(1, 1) }),
-    mat: clone(M.satine, { bumpMap: tex(T.grain, { repeat: [.25] }), bumpScale: .15, roughness: .4 }),
+    ardoise: clone(M.cercle, { color: 0x747981, roughness: .32, anisotropyMap: perlage(1.5), anisotropy: .3 }),
+    perle: clone(M.cercle, { color: 0x63676f, roughness: .36, anisotropyMap: perlage(2.4), anisotropy: .5 }),
+    geneve: clone(M.cercle, { color: 0xcfd1d4, roughness: .3, anisotropyMap: null, anisotropy: .55, anisotropyRotation: rad(62), normalMap: cotes, normalScale: V2(1.9, 1.9) }),
+    mat: clone(M.satine, { bumpMap: tex(T.grain, { repeat: [.25] }), bumpScale: .15, roughness: .36, color: 0xa9acb1 }),
     blanc: new THREE.MeshStandardMaterial({ color: 0xf4f6fb, roughness: .45, metalness: 0, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }),
   };
 }
@@ -359,10 +359,10 @@ function platine(m) {
   L.fondre(g, [m.geneve, m.mat]);
   // les dix rubis : lueur propre à chacun, un seul appel de dessin
   const lueur = new THREE.InstancedBufferAttribute(new Float32Array(10), 1), rg = lathe([[1.75, -.6], [1.75, -.12], [1.45, .12], [.95, .24], [0, .26]], 44, 18); rg.setAttribute('lueur', lueur);
-  const rm = clone(M.rubis, { color: 0x7c0730, emissive: 0xff2440, emissiveIntensity: 1, roughness: .08 });
+  const rm = clone(M.rubis, { color: 0x6e0424, emissive: 0xe8001c, emissiveIntensity: 1, roughness: .08 });
   retouche(rm, 'lueur', s => {
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float lueur; varying float vLueur; varying vec2 vPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvLueur = lueur; vPos = position.xy;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLueur; varying vec2 vPos;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= .03 + vLueur * mix( 1.25, .35, smoothstep( .0, 1.75, length( vPos ) ) );');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vLueur; varying vec2 vPos;').replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance *= .03 + vLueur * mix( 1.15, .16, smoothstep( .0, 1.75, length( vPos ) ) );');
   });
   const ri = new THREE.InstancedMesh(rg, rm, 10); RUBIS.forEach((a, i) => ri.setMatrixAt(i, envers(36 * Math.cos(a), 36 * Math.sin(a), dos))); ri.frustumCulled = false; g.add(ri);
   g.userData.lueur = lueur; return g;

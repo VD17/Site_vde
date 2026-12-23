@@ -37,7 +37,7 @@ export const CAMERA = [
 // Décor (decor.js), teinte que le métal en reçoit
 export const DECORS = [
   ['email', [.70, .82, 1.08]], ['porcelaine', [1, 1.01, 1.03]], ['maille', [.80, .88, 1]], ['moletage', [.82, .88, .97]], ['sillons', [.94, .80, .62]], ['denture', [.72, .90, .96]], ['nuee', [.86, .87, 1.06]],
-  ['velours', [.70, .80, 1.08]], ['graphite', [.90, .92, .96]], ['terre', [1, .80, .70]], ['rubis', [1.02, .80, .84]], ['vitrine1', [.76, .96, .87]], ['vitrine2', [1, .85, .66]], ['vitrine3', [.74, .84, 1.06]], ['aube', [1.04, 1.01, .98]]];
+  ['velours', [.70, .80, 1.08]], ['graphite', [.90, .92, .96]], ['terre', [1, .80, .70]], ['rubis', [.98, .80, .82]], ['vitrine1', [.76, .96, .87]], ['vitrine2', [1, .85, .66]], ['vitrine3', [.74, .84, 1.06]], ['aube', [1.04, 1.01, .98]]];
 export const CLAIRS = new Set([1, 14]);
 export const ETIQUETTES = [                                                 // vue éclatée : pièce, nom, rayon du bord, côté (1 = haut ou droite), côté en portrait
   ['couronne', 'Réseau', 46, -1], ['penes', 'Sécurité', 60, 1], ['disque2', 'Identités', 62, 1, -1], ['rouage', 'Automatisation', 34, -1], ['platine', 'Cloud', 46, 1]];

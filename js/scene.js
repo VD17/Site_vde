@@ -1,6 +1,7 @@
 // La scène : le défilement donne un temps t (0 à 14, un entier par chapitre) ; tout le reste en découle.
 import { THREE, rad } from './core.js';
 import { studio } from './studio.js';
+import { tirage } from './rendu.js';
 import { build } from './serrure.js';
 import { panther, harmony, proxmox } from './maquettes.js';
 import { decors } from './decor.js';
@@ -18,7 +19,7 @@ export function demarrer(etat, surCadran, repli) {
   const cv = $('#scene'), toile = $('#decor'), voile = $('#voile'), D = decors(toile, DECORS.map(d => d[0]));
   let dd = Math.min(devicePixelRatio, etroit ? 1.25 : 1.3), dpr = Math.min(devicePixelRatio, etroit ? 1.75 : 2);
   const { renderer, scene, rig, key, rim, teinte, suivre } = studio(cv, { dpr }); if (etroit) key.shadow.mapSize.set(1024, 1024);
-  const cam = new THREE.PerspectiveCamera(24, 1, 1, 1500);
+  const cam = new THREE.PerspectiveCamera(24, 1, 1, 1500), photo = tirage(renderer, { occlusion: !etroit });
 
   // la serrure : le châssis reste au mur, tout le reste est monté sur la porte
   const S = build(), coffre = new THREE.Group(), gond = new THREE.Group(), porte = new THREE.Group(), H = S.P.charniere, pieces = [];
@@ -97,6 +98,9 @@ export function demarrer(etat, surCadran, repli) {
     scene.fog.near = dist + lerp(400, 62, brume); scene.fog.far = scene.fog.near + 85;
     v.set(Math.sin(az) * Math.cos(el), Math.sin(el), Math.cos(az) * Math.cos(el)); cam.position.copy(cible).addScaledVector(v, dist); cam.up.set(0, 1, 0); cam.lookAt(cible); cam.rotateZ(rad(m('roll')));
     cam.near = Math.max(1, dist * .06); cam.far = dist + 500; cam.setViewOffset(W, HT, -dx * W, dy * HT, W, HT); cam.updateMatrixWorld(); suivre(cam, rad(m('env'))); rig.position.copy(cible);
+    // reflet des maquettes dans la table : l'ellipse du pied du socle, projetée à l'écran
+    const maq = maquettes.find(m => m.objet.visible), U = photo.u; U.miroir.value = maq ? .5 * passe(1 - Math.abs(maq.objet.position.y) / 60, .3, 1) * (portrait ? .6 : 1) : 0; U.ombre.value = lerp(CLAIRS.has(i) ? .3 : .62, CLAIRS.has(i + 1) ? .3 : .62, k) * (maq ? .7 : 1);
+    if (maq) { const o = maq.objet, y = o.position.y - 28.3, uv = (x, z) => q.set(x, y, z).project(cam) && [q.x * .5 + .5, q.y * .5 + .5]; v.set(cam.position.x, 0, cam.position.z).normalize().multiplyScalar(28.2); const p1 = uv(v.x, v.z), p2 = uv(-v.x, -v.z), p3 = uv(v.z, -v.x), p4 = uv(-v.z, v.x); U.sol.value.set((p3[0] + p4[0]) / 2, (p1[1] + p2[1]) / 2, Math.abs(p3[0] - p4[0]) / 2, Math.abs(p1[1] - p2[1]) / 2); }
     const eo = Math.min(76, geo('l') * 1.2 + 6), sc = key.shadow.camera; if (Math.abs(sc.right - eo) > .2) { sc.left = sc.bottom = -eo; sc.right = sc.top = eo; sc.updateProjectionMatrix(); }
 
     // décor : le suivant s'ouvre dans un diaphragme centré sur l'objet
@@ -126,7 +130,7 @@ export function demarrer(etat, surCadran, repli) {
   let dernier = performance.now(), lent = 0, vivant = true, repos = 0, pair = false;
   /** Rend la page à sa version à lire : plus d'écoute, plus de style posé par la scène. */
   const nettoyer = () => { for (const e of [...blocs.flat(), ...geants.map(g => g.d)]) e.removeAttribute('style'); for (const l of blocs) l.cache = false; };
-  const panne = () => { if (!vivant) return; const ou = chap[actif]; vivant = false; fin.abort(); nettoyer(); repli(); renderer.dispose(); ou?.scrollIntoView({ behavior: 'instant' }); };
+  const panne = () => { if (!vivant) return; const ou = chap[actif]; vivant = false; fin.abort(); nettoyer(); repli(); photo.vider(); renderer.dispose(); ou?.scrollIntoView({ behavior: 'instant' }); };
   function image(now) {
     if (!vivant) return; requestAnimationFrame(image); const brut = now - dernier, dt = Math.min(.05, brut / 1000);
     const but = lire(), bouge = Math.abs(but - t) > 1e-4 || Math.abs(souris.X - souris.x) + Math.abs(souris.Y - souris.y) > .01; repos = bouge ? 0 : repos + 1;
@@ -134,9 +138,9 @@ export function demarrer(etat, surCadran, repli) {
     dernier = now; t = calme ? Math.round(but) : lerp(t, but, 1 - Math.exp(-dt * 7)); if (Math.abs(but - t) < 1e-4) t = but;
     eveil = calme ? 1 : Math.min(1, eveil + dt / 2.2); if (!calme) temps += dt; const s = 1 - Math.exp(-dt * 4); souris.x = lerp(souris.x, souris.X, s); souris.y = lerp(souris.y, souris.Y, s);
     if (index.open || document.hidden || !racine.classList.contains('scene')) { lent = 0; return; }
-    poser(palier(t)); renderer.render(scene, cam);
+    poser(palier(t)); photo.rendre(scene, cam, temps);
     lent = repos > 240 ? 0 : brut > 37 && brut < 250 ? lent + 1 : Math.max(0, lent - .5);     // sous 27 images par seconde, on réduit la définition ; un écran bridé à 30 garde la sienne
-    if (lent > 30) { lent = 0; if (dd > .8) { dd = Math.max(.75, dd - .35); D.taille(W, HT, dd); } else if (dpr > 1) { dpr = Math.max(1, dpr - .35); renderer.setPixelRatio(dpr); renderer.setSize(W, HT, false); } else if (dd > .5) { dd = .5; D.taille(W, HT, dd); } }
+    if (lent > 30) { lent = 0; if (photo.alleger()) return; if (dd > .8) { dd = Math.max(.75, dd - .35); D.taille(W, HT, dd); } else if (dpr > 1) { dpr = Math.max(1, dpr - .35); renderer.setPixelRatio(dpr); renderer.setSize(W, HT, false); } else if (dd > .5) { dd = .5; D.taille(W, HT, dd); } }
   }
   const index = $('#index'), chapitre = () => { let id = ''; try { id = decodeURIComponent(location.hash.slice(1)); } catch {} return CHAPITRES.indexOf(document.getElementById(id)?.closest('section')?.id); };
   ecoute(window, 'resize', mesurer); mesurer(true); document.fonts?.ready.then(() => vivant && mesurer()); ecoute(window, 'load', mesurer);
@@ -146,8 +150,8 @@ export function demarrer(etat, surCadran, repli) {
   ecoute(window, 'beforeprint', () => { racine.classList.remove('scene', 'clair'); nettoyer(); }); ecoute(window, 'afterprint', () => { racine.classList.add('scene'); iDecor = -1; mesurer(); });
   for (const c of [cv, toile]) ecoute(c, 'webglcontextlost', panne);
   const depart = chapitre(); if (depart > 0) placer(depart); if (scrollY > innerHeight) eveil = 1;
-  D.prechauffer(); t = lire(); for (const o of [coffre, ...maquettes.map(m => m.objet)]) o.visible = true; renderer.compile(scene, cam); poser(palier(t)); renderer.render(scene, cam);
+  D.prechauffer(); t = lire(); for (const o of [coffre, ...maquettes.map(m => m.objet)]) o.visible = true; renderer.compile(scene, cam); poser(palier(t)); photo.rendre(scene, cam, temps);
   racine.classList.add('pret'); requestAnimationFrame(n => { dernier = n; image(n); });
   // banc d'essai : fige la boucle et photographie une position du récit
-  window.__banc = { pose: (x, s = 3) => { vivant = false; placer(x); t = calme ? Math.round(x) : x; temps = s; eveil = 1; poser(palier(t)); renderer.render(scene, cam); }, infos: () => ({ t, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }), scene, cam, S, renderer };
+  window.__banc = { pose: (x, s = 3) => { vivant = false; placer(x); t = calme ? Math.round(x) : x; temps = s; eveil = 1; poser(palier(t)); photo.rendre(scene, cam, temps); }, infos: () => ({ t, triangles: renderer.info.render.triangles, appels: renderer.info.render.calls }), scene, cam, S, renderer, photo };
 }
